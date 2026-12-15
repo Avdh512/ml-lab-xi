@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="color-scheme" content="light">
+<title>ML Lab XI — Machine Learning, made playable | CBSE Class 11 AI (843), Unit 6</title>
+<meta name="description" content="An interactive, scrollable textbook lab for CBSE Class 11 Artificial Intelligence (843), Unit 6: Machine Learning Algorithms. Explore regression, KNN, K-Means and reinforcement learning by playing with them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f3d2e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='29' fill='%23f5c84b'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to the chapter</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 10.1a2.5 2.5 0 1 0 0 3.8M16.2 10.1a2.5 2.5 0 1 0 0 3.8"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 10l4 4M20 10l-4 4"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17v.2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.2-8.5L4 10"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.6-.9 3.6-2.2M14.4 8.2C15.3 7.5 16.1 7 17 7h3M17 14l3 3-3 3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn topbar-menu" id="btnToc" type="button" aria-label="Open chapter contents" aria-controls="tocDrawer" aria-expanded="false">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    <a class="brand" href="#top" aria-label="ML Lab XI, back to top">
+      <span class="brand-mark" aria-hidden="true">ML</span>
+      <span class="brand-copy">
+        <span class="brand-name">ML&nbsp;LAB&nbsp;XI</span>
+        <span class="brand-sub">CBSE Class 11 AI · Unit 6</span>
+      </span>
+    </a>
+    <div class="topbar-current" aria-hidden="true">
+      <span class="topbar-current-label">NOW READING</span>
+      <span class="topbar-current-title" id="topbarSection">Start here</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="pill-btn is-on" id="btnCaptions" type="button" aria-pressed="true" aria-label="Toggle on-screen captions">
+        <svg class="icon"><use href="#i-cc"/></svg>
+        <span class="pill-label">Captions</span>
+      </button>
+      <button class="pill-btn" id="btnMusic" type="button" aria-pressed="false" aria-label="Play or pause the study beat">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="icon eq-icon"><use href="#i-music"/></svg>
+        <span class="pill-label" id="btnMusicLabel">Music off</span>
+      </button>
+    </div>
+  </div>
+  <div class="topbar-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+</header>
+
+<!-- ============ TOC RAIL (wide screens) ============ -->
+<aside class="toc-rail" aria-label="Chapter contents">
+  <div class="toc-card">
+    <div class="toc-head">
+      <span class="toc-kicker">UNIT 6 · CONTENTS</span>
+      <span class="toc-percent" id="railPercent">0%</span>
+    </div>
+    <nav class="toc-nav" id="tocRailNav" aria-label="Sections"></nav>
+    <div class="toc-meter" aria-hidden="true"><span id="railProgress"></span></div>
+    <p class="toc-foot">Scroll, click, drag and tap your way through the chapter.</p>
+  </div>
+</aside>
+
+<!-- ============ TOC DRAWER ============ -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <div>
+      <span class="toc-kicker">CBSE CLASS 11 AI · 843</span>
+      <h2 id="drawerTitle">Chapter map</h2>
+    </div>
+    <button class="icon-btn" id="btnDrawerClose" type="button" aria-label="Close chapter contents">
+      <svg class="icon"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav" aria-label="Sections"></nav>
+  <div class="drawer-labs">
+    <span class="toc-kicker">JUMP STRAIGHT TO A LAB</span>
+    <div class="drawer-lab-links">
+      <a href="#lab-pipeline">Rules vs patterns</a>
+      <a href="#lab-correlation">Correlation explorer</a>
+      <a href="#lab-linefit">Line fitter</a>
+      <a href="#lab-knn">KNN playground</a>
+      <a href="#lab-kmeans">K-Means sorter</a>
+      <a href="#lab-rl">Reward runner</a>
+    </div>
+  </div>
+  <p class="drawer-note">Everything runs in your browser. No logins, no tracking, no data leaves this page.</p>
+</aside>
+
+<main id="main" tabindex="-1">
+<div class="book">
+
+  <!-- =====================================================================
+       HERO
+       ===================================================================== -->
+  <section class="page hero" id="top" data-caption="A machine learns patterns from data — so let's not just read about it. Let's play with it." data-tag="Start here">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kn">UNIT 6</span> CBSE CLASS 11 · ARTIFICIAL INTELLIGENCE (843) <span class="handbook-ref">Handbook pp. 99–116</span></p>
+        <h1>Machine learning,<br><span class="hero-em">made playable.<svg class="title-squiggle" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 60 2, 105 15, 158 8 S 262 2, 356 10" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+        <p class="hero-lede">Your handbook's Unit 6, rebuilt as a lab bench. Draw a line of best fit, drag a data point, let K neighbours vote and watch unlabelled dots sort themselves into clusters — then test yourself before the exam.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#nutshell">Start learning <svg class="icon"><use href="#i-down"/></svg></a>
+          <a class="btn btn-ghost" href="#lab-linefit">Skip to the labs <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-labs" aria-label="Jump to a lab">
+          <span class="hero-labs-label">6 labs inside</span>
+          <a href="#lab-pipeline">Rules vs patterns</a>
+          <a href="#lab-correlation">Correlation</a>
+          <a href="#lab-linefit">Line fitter</a>
+          <a href="#lab-knn">KNN</a>
+          <a href="#lab-kmeans">K-Means</a>
+          <a href="#lab-rl">Reward runner</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>6</dt><dd>interactive labs</dd></div>
+          <div><dt>18</dt><dd>quick checks</dd></div>
+          <div><dt>1</dt><dd>exam-ready chapter</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 660 610" role="presentation">
+          <defs>
+            <pattern id="heroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="#dcd2bf" stroke-width="1"/>
+            </pattern>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1d1a15" flood-opacity=".16"/>
+            </filter>
+          </defs>
+
+          <!-- graph-paper board -->
+          <rect x="16" y="20" width="628" height="556" rx="28" fill="#fcf8ef" stroke="#1d1a15" stroke-width="2.5"/>
+          <rect x="16" y="20" width="628" height="556" rx="28" fill="url(#heroGrid)" opacity=".8"/>
+          <path d="M52 34h560" stroke="#1d1a15" stroke-width="1" stroke-dasharray="2 8" opacity=".22"/>
+
+          <!-- masking tape -->
+          <g transform="rotate(-7 88 38)">
+            <rect x="30" y="22" width="116" height="30" rx="3" fill="#f2c14e" stroke="#1d1a15" stroke-width="1.6"/>
+            <path d="M44 30h88M42 44h92" stroke="#1d1a15" stroke-width="1.2" stroke-dasharray="7 5" opacity=".28"/>
+          </g>
+
+          <!-- sticky note -->
+          <g transform="rotate(5 560 100)" filter="url(#softShadow)">
+            <rect x="486" y="46" width="150" height="112" rx="4" fill="#ffe38a" stroke="#1d1a15" stroke-width="2"/>
+            <path d="M486 126c34 7 82 7 150-2v34c-68 9-116 9-150 2z" fill="#f4cf5f" opacity=".55"/>
+            <text x="502" y="74" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="13.5" font-weight="700" fill="#1d1a15">TODAY'S LAB</text>
+            <text x="502" y="96" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#1d1a15">teach a machine</text>
+            <text x="502" y="116" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#1d1a15">without writing</text>
+            <text x="502" y="136" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#1d1a15">every rule.</text>
+          </g>
+
+          <!-- desk slab -->
+          <polygon points="34,466 354,398 634,460 314,540" fill="#efe4cf" stroke="#1d1a15" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="34,466 314,540 314,568 34,494" fill="#d8c7a8" stroke="#1d1a15" stroke-width="3.5" stroke-linejoin="round"/>
+          <polygon points="314,540 634,460 634,488 314,568" fill="#c7b391" stroke="#1d1a15" stroke-width="3.5" stroke-linejoin="round"/>
+          <g opacity=".45" stroke="#1d1a15" stroke-width="2" stroke-linecap="round">
+            <path d="M60 479l180 48M90 498l70 18M440 525l140-35"/>
+          </g>
+          <ellipse cx="366" cy="462" rx="128" ry="30" fill="#1d1a15" opacity=".13"/>
+
+          <!-- DATA CRATE (left) -->
+          <g class="art-card-stack">
+            <!-- cards peeking out -->
+            <g transform="rotate(-10 122 418)">
+              <rect x="84" y="386" width="74" height="54" rx="6" fill="#fffaf0" stroke="#1d1a15" stroke-width="2.5"/>
+              <rect x="94" y="396" width="22" height="18" rx="3" fill="#bfc8ff" stroke="#1d1a15" stroke-width="1.8"/>
+              <path d="M95 410l7-7 6 5 5-6 4 7" fill="none" stroke="#1d1a15" stroke-width="1.6"/>
+              <path d="M123 402h24M123 410h18" stroke="#1d1a15" stroke-width="2" stroke-linecap="round"/>
+              <text x="94" y="433" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10.5" font-weight="700" fill="#4a443a" letter-spacing="1">IMAGE</text>
+            </g>
+            <g transform="rotate(7 150 424)">
+              <rect x="118" y="398" width="70" height="52" rx="6" fill="#fffaf0" stroke="#1d1a15" stroke-width="2.5"/>
+              <text x="130" y="424" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#2f4bff">Aa</text>
+              <path d="M130 435h38" stroke="#1d1a15" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+            </g>
+            <!-- crate -->
+            <polygon points="62,442 150,424 198,438 110,458" fill="#f9f2e4" stroke="#1d1a15" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="62,442 110,458 110,512 62,495" fill="#e9d8b9" stroke="#1d1a15" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="110,458 198,438 198,492 110,512" fill="#d6c19b" stroke="#1d1a15" stroke-width="3" stroke-linejoin="round"/>
+            <text x="121" y="482" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="12.5" font-weight="700" fill="#1d1a15" letter-spacing="1.5">TRAINING</text>
+            <text x="121" y="499" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="12.5" font-weight="700" fill="#1d1a15" letter-spacing="1.5">DATA</text>
+            <rect x="73" y="460" width="22" height="26" rx="3" fill="#f2c14e" stroke="#1d1a15" stroke-width="2"/>
+            <path d="M79 454l10 0M84 450v14" stroke="#1d1a15" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- MACHINE -->
+          <!-- top face -->
+          <polygon points="252,192 306,150 508,150 454,192" fill="#fffaf0" stroke="#1d1a15" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- side face -->
+          <polygon points="454,192 508,150 508,392 454,432" fill="#e5dac5" stroke="#1d1a15" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M470 212v170M482 200v170M494 188v168" stroke="#1d1a15" stroke-width="1.6" opacity=".22"/>
+          <!-- front face -->
+          <rect x="252" y="192" width="202" height="240" rx="15" fill="#fbf4e6" stroke="#1d1a15" stroke-width="3.5"/>
+          <path d="M270 206h166" stroke="#1d1a15" stroke-width="1.4" opacity=".28" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+          <!-- robot on top -->
+          <g class="art-bot">
+            <path d="M392 150V122" stroke="#1d1a15" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="392" cy="116" r="8" fill="#ff6b2c" stroke="#1d1a15" stroke-width="2.8"/>
+            <rect x="348" y="112" width="18" height="26" rx="6" fill="#f2c14e" stroke="#1d1a15" stroke-width="2.8"/>
+            <rect x="430" y="112" width="18" height="26" rx="6" fill="#f2c14e" stroke="#1d1a15" stroke-width="2.8"/>
+            <rect x="360" y="102" width="76" height="64" rx="18" fill="#f9f1e1" stroke="#1d1a15" stroke-width="3.2"/>
+            <circle cx="381" cy="132" r="6.5" fill="#1d1a15"/>
+            <circle cx="415" cy="132" r="6.5" fill="#1d1a15"/>
+            <circle cx="383" cy="130" r="2" fill="#fffaf0"/>
+            <circle cx="417" cy="130" r="2" fill="#fffaf0"/>
+            <path d="M389 148c5 5 13 5 18 0" fill="none" stroke="#1d1a15" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="371" cy="145" r="4.5" fill="#ff6b2c" opacity=".55"/>
+            <circle cx="425" cy="145" r="4.5" fill="#ff6b2c" opacity=".55"/>
+          </g>
+
+          <!-- screen -->
+          <rect x="272" y="212" width="162" height="108" rx="11" fill="#1f2a55" stroke="#1d1a15" stroke-width="3"/>
+          <g clip-path="inset(0 round 11px)">
+            <path d="M286 286l134-46" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+            <path d="M283 300 C 318 286, 354 262, 425 228" fill="none" stroke="#8fa0ff" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="298" cy="256" r="6" fill="#2f4bff" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="322" cy="274" r="6" fill="#ff6b2c" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="337" cy="244" r="6" fill="#2f4bff" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="347" cy="293" r="6" fill="#ff6b2c" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="365" cy="255" r="6" fill="#2f4bff" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="377" cy="271" r="6" fill="#ff6b2c" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="397" cy="239" r="6" fill="#2f4bff" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="405" cy="258" r="6" fill="#ff6b2c" stroke="#fffaf0" stroke-width="1.6"/>
+            <circle cx="420" cy="300" r="8" fill="#12a594" stroke="#fffaf0" stroke-width="2.4" class="art-target"/>
+            <text x="284" y="232" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#aab6ff" letter-spacing="1.8">PATTERN FOUND</text>
+          </g>
+
+          <!-- label + dials -->
+          <text x="272" y="338" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="12" font-weight="700" fill="#4a443a" letter-spacing="2">PATTERN FINDER · ML–06</text>
+          <g>
+            <circle cx="300" cy="378" r="17" fill="#2f4bff" stroke="#1d1a15" stroke-width="2.8"/>
+            <path d="M300 366v-5M300 395v-5M288 378h-5M317 378h-5" stroke="#1d1a15" stroke-width="2" stroke-linecap="round"/>
+            <path d="M300 378l8-8" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="354" cy="378" r="17" fill="#ff6b2c" stroke="#1d1a15" stroke-width="2.8"/>
+            <path d="M354 366v-5M354 395v-5M342 378h-5M371 378h-5" stroke="#1d1a15" stroke-width="2" stroke-linecap="round"/>
+            <path d="M354 378l-8-7" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="408" cy="378" r="17" fill="#7b4dff" stroke="#1d1a15" stroke-width="2.8"/>
+            <path d="M408 366v-5M408 395v-5M396 378h-5M425 378h-5" stroke="#1d1a15" stroke-width="2" stroke-linecap="round"/>
+            <path d="M408 378l2-10" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <!-- status lights -->
+          <circle cx="276" cy="412" r="4" fill="#12a594"/><circle cx="290" cy="412" r="4" fill="#f2c14e"/><circle cx="304" cy="412" r="4" fill="#ff6b2c"/>
+
+          <!-- output chute + prediction trays -->
+          <path class="art-flow" d="M454 410 C 502 420, 516 452, 548 468" fill="none" stroke="#1d1a15" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+          <g class="art-tray">
+            <polygon points="470,482 516,474 532,488 486,497" fill="#ffe1d2" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="470,482 486,497 486,518 470,503" fill="#ff9d6e" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="486,497 532,488 532,509 486,518" fill="#ff6b2c" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <text x="491" y="510" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#1d1a15" letter-spacing="1">SPAM</text>
+          </g>
+          <g class="art-tray art-tray-2">
+            <polygon points="522,500 568,492 584,506 538,515" fill="#d9f4ef" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="522,500 538,515 538,536 522,521" fill="#5ecabd" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="538,515 584,506 584,527 538,536" fill="#12a594" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <text x="543" y="528" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#062e2a" letter-spacing="1">PASS</text>
+          </g>
+          <g class="art-tray art-tray-3">
+            <polygon points="574,474 616,467 632,480 590,488" fill="#e9e1ff" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="574,474 590,488 590,508 574,494" fill="#a58bff" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <polygon points="590,488 632,480 632,500 590,508" fill="#7b4dff" stroke="#1d1a15" stroke-width="2.6" stroke-linejoin="round"/>
+            <text x="594" y="501" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#fffaf0" letter-spacing=".8">CLUSTER</text>
+          </g>
+
+          <!-- annotations -->
+          <g font-family="'Segoe Print', 'Comic Sans MS', cursive" font-weight="700" fill="#1d1a15">
+            <text x="46" y="334" font-size="15">1 · data in</text>
+            <path d="M104 344c8 16 8 26 2 38" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M98 374l8 10 8-10" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="196" y="102" font-size="15">2 · find the pattern</text>
+            <path d="M326 110c16 12 28 18 42 26" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M361 129l11 8-1-13" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="410" y="590" font-size="15">3 · prediction out</text>
+            <path d="M486 584c-18 2-30-2-42-10" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M453 569l-11 6 9 8" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="56" y="570" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#6d6252">ML LAB · BENCH 01 · CLASS XI</text>
+        </svg>
+      </div>
+    </div>
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>START HERE</span></div>
+  </section>
+
+  <!-- =====================================================================
+       01 · NUTSHELL
+       ===================================================================== -->
+  <section class="page" id="nutshell" data-caption="Instead of writing every rule, we show a machine lots of examples — and it finds the pattern itself." data-tag="01 · In a nutshell">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">01</span> MACHINE LEARNING IN A NUTSHELL <span class="handbook-ref">Handbook pp. 99–100</span></p>
+      <h2>First, <span class="hl">throw out the rulebook.</span></h2>
+      <p class="lede">Traditional software follows rules we write by hand. Machine learning studies examples and writes its own rules — bundled up as a <strong>model</strong>.</p>
+    </header>
+
+    <div class="callout def">
+      <div class="co-ico"><svg class="icon"><use href="#i-book"/></svg></div>
+      <div>
+        <span class="co-label">Definition · write this down</span>
+        <p><strong>Machine Learning (ML)</strong> is a part of artificial intelligence that teaches computers to learn from data and make decisions without being explicitly programmed. Instead of hard-coding every rule, ML algorithms find patterns and relationships in data and use them to generalise to new, unseen cases.</p>
+      </div>
+    </div>
+
+    <div class="lab" id="lab-pipeline">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 01</span>
+        <span class="lab-name">Rules vs. patterns</span>
+        <span class="lab-hint">Flip between the two approaches</span>
+      </div>
+      <div class="lab-body single">
+        <div class="seg" id="pipeTabs" role="group" aria-label="Choose a programming approach">
+          <button class="seg-btn" type="button" data-pipe="traditional" aria-pressed="false">Traditional programming</button>
+          <button class="seg-btn is-active" type="button" data-pipe="ml" aria-pressed="true">Machine learning</button>
+        </div>
+
+        <div class="pipe-panel" id="pipeTraditional" hidden>
+          <p class="pipe-intro"><strong>The job:</strong> flag spam emails. A programmer thinks of suspicious words and writes the rules by hand.</p>
+          <div class="pipe-row" aria-label="Traditional programming pipeline">
+            <div class="pipe-tile tile-rule"><span class="pt-tag">RULES</span><strong>If email has “lottery” or “free money” → spam</strong><small>written by a human</small></div>
+            <span class="pipe-op" aria-hidden="true">+</span>
+            <div class="pipe-tile tile-data"><span class="pt-tag">DATA</span><strong>Today's inbox</strong><small>e.g. 500 emails</small></div>
+            <span class="pipe-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <div class="pipe-tile tile-run"><span class="pt-tag">COMPUTER</span><strong>Follows the rules</strong><small>if / else, step by step</small></div>
+            <span class="pipe-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <div class="pipe-tile tile-out"><span class="pt-tag">OUTPUT</span><strong>Spam / Not spam</strong><small>for each email</small></div>
+          </div>
+          <div class="pipe-verdict verdict-warn"><strong>Where it breaks:</strong> a scammer writes “lot-tery”. The rule misses it, and someone has to write a new rule for every new trick.</div>
+        </div>
+
+        <div class="pipe-panel" id="pipeML">
+          <p class="pipe-intro"><strong>The job:</strong> the same spam filter — but now we hand over examples with the right answers and let the computer work out the clues.</p>
+          <div class="pipe-stage-label">STEP 1 · TRAINING</div>
+          <div class="pipe-row" aria-label="Machine learning training pipeline">
+            <div class="pipe-tile tile-data"><span class="pt-tag">DATA + ANSWERS</span><strong>2,000 past emails</strong><small>each labelled spam / not spam</small></div>
+            <span class="pipe-op" aria-hidden="true">+</span>
+            <div class="pipe-tile tile-label"><span class="pt-tag">LABELS</span><strong>“This one is spam.”</strong><small>the answer key</small></div>
+            <span class="pipe-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <div class="pipe-tile tile-run"><span class="pt-tag">LEARNING ALGORITHM</span><strong>Finds patterns</strong><small>weighs words, sender, links…</small></div>
+            <span class="pipe-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <div class="pipe-tile tile-model"><span class="pt-tag">MODEL</span><strong>Learned clue-weights</strong><small>the “rules”, discovered from data</small></div>
+          </div>
+          <div class="pipe-stage-label stage-predict">STEP 2 · PREDICTION</div>
+          <div class="pipe-row pipe-row-predict" aria-label="Machine learning prediction pipeline">
+            <div class="pipe-tile tile-new"><span class="pt-tag">NEW DATA</span><strong>An unseen email</strong><small>never shown during training</small></div>
+            <span class="pipe-op" aria-hidden="true">+</span>
+            <div class="pipe-tile tile-model"><span class="pt-tag">TRAINED MODEL</span><strong>Applies what it learned</strong><small>generalises to new cases</small></div>
+            <span class="pipe-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <div class="pipe-tile tile-out"><span class="pt-tag">PREDICTION</span><strong>“94% spam”</strong><small>a new decision</small></div>
+          </div>
+          <div class="pipe-verdict verdict-good"><strong>Why it wins:</strong> nobody wrote the word “lot-tery” rule. The model learned which combinations of clues point to spam — so it can handle tricks it has never seen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards three">
+      <article class="card">
+        <div class="icon-badge blue"><svg class="icon"><use href="#i-book"/></svg></div>
+        <h4>Learns from data</h4>
+        <p>The “study material” can be images, text, sensor readings, spreadsheets or historical records. More useful examples usually mean a better model.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge orange"><svg class="icon"><use href="#i-target"/></svg></div>
+        <h4>Finds patterns &amp; relationships</h4>
+        <p>It does not follow a list of hand-written rules. It hunts for regularities in the data — what tends to go with what — and stores them inside the model.</p>
+      </article>
+      <article class="card">
+        <div class="icon-badge teal"><svg class="icon"><use href="#i-spark"/></svg></div>
+        <h4>Generalises to new data</h4>
+        <p>The real test is an <em>unseen</em> example. A trained model should make sensible predictions or decisions on things it was never shown during training.</p>
+      </article>
+    </div>
+
+    <div class="split-strip">
+      <div>
+        <h3 class="mini-head">Where you already meet ML</h3>
+        <p class="small-muted">From the handbook's everyday list — tap or hover is not needed; just notice how many are already part of your day.</p>
+      </div>
+      <div class="app-grid">
+        <span class="app-chip"><b>01</b> Recommendations <i>“Socks after shoes? Sure.”</i></span>
+        <span class="app-chip"><b>02</b> Face recognition <i>Unlocking your phone; tagging photos</i></span>
+        <span class="app-chip"><b>03</b> Voice assistants <i>Speech recognition in Siri / Alexa</i></span>
+        <span class="app-chip"><b>04</b> Medical diagnosis <i>Spotting patterns in scans</i></span>
+        <span class="app-chip"><b>05</b> Self-driving cars <i>Seeing roads, signs and people</i></span>
+        <span class="app-chip"><b>06</b> Fraud detection <i>Flagging a strange transaction</i></span>
+        <span class="app-chip"><b>07</b> Chatbots <i>Natural conversation</i></span>
+        <span class="app-chip"><b>08</b> Personalised ads <i>The right product, at the right time</i></span>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="More data can also mean more trouble: overfitting, biased data and black-box models." data-tag="01 · Watch out">
+      <h3 class="block-title">When ML goes wrong — three honest warnings</h3>
+    </div>
+    <div class="mischief-grid">
+      <article class="card mischief-card overfit-card">
+        <div class="card-head-row">
+          <div>
+            <span class="tag tag-orange">CHALLENGE 01</span>
+            <h4>Overfitting</h4>
+          </div>
+        </div>
+        <p>The model memorises the training data — including its noise — and then flops on new data. Slide between the three fits:</p>
+        <div class="seg seg-small" id="overfitTabs" role="group" aria-label="Choose a model fit">
+          <button class="seg-btn" type="button" data-overfit="under" aria-pressed="false">Too simple</button>
+          <button class="seg-btn is-active" type="button" data-overfit="right" aria-pressed="true">Just right</button>
+          <button class="seg-btn" type="button" data-overfit="over" aria-pressed="false">Overfit</button>
+        </div>
+        <div class="overfit-plot">
+          <svg viewBox="0 0 340 190" role="img" aria-labelledby="overfitSvgTitle">
+            <title id="overfitSvgTitle">Curve fitting six training points; the overfit curve passes through every point but misses the unseen test point</title>
+            <rect x="0" y="0" width="340" height="190" rx="12" fill="#fbf7ee"/>
+            <g stroke="#e1d7c3" stroke-width="1">
+              <path d="M30 40h286M30 80h286M30 120h286M30 160h286M82 22v146M140 22v146M198 22v146M256 22v146M310 22v146"/>
+            </g>
+            <path d="M30 20v146h288" fill="none" stroke="#1d1a15" stroke-width="2"/>
+            <text x="42" y="35" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10.5" font-weight="700" fill="#6d6252" letter-spacing="1.2">MARKS</text>
+            <text x="266" y="183" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10.5" font-weight="700" fill="#6d6252" letter-spacing="1.2">STUDY TIME</text>
+            <!-- training points -->
+            <g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.8">
+              <circle cx="58" cy="144" r="5.5"/><circle cx="88" cy="132" r="5.5"/><circle cx="122" cy="118" r="5.5"/>
+              <circle cx="156" cy="104" r="5.5"/><circle cx="192" cy="88" r="5.5"/><circle cx="228" cy="72" r="5.5"/>
+            </g>
+            <!-- true pattern hint -->
+            <path d="M46 150 C 100 140, 150 106, 236 68" fill="none" stroke="#1d1a15" stroke-width="1.5" stroke-dasharray="3 6" opacity=".38"/>
+            <!-- fitted curve -->
+            <path id="overfitPath" d="M42 142 C 90 132, 154 110, 236 70" fill="none" stroke="#ff6b2c" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- test point -->
+            <g id="overfitTest">
+              <circle cx="280" cy="52" r="9" fill="#12a594" stroke="#1d1a15" stroke-width="2.2" class="pulse-dot"/>
+              <circle cx="280" cy="52" r="3" fill="#fffaf0"/>
+              <text x="241" y="40" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#0a776b" letter-spacing=".8">UNSEEN TEST POINT</text>
+            </g>
+          </svg>
+        </div>
+        <p class="overfit-msg" id="overfitMsg">A gentle curve captures the real trend. It fits the training points <em>and</em> lands close to the unseen test point.</p>
+        <div class="meter-row"><span>Training score</span><div class="meter"><i id="overfitTrainBar" style="width:86%"></i></div><b id="overfitTrainTxt">86%</b></div>
+        <div class="meter-row"><span>New-data score</span><div class="meter meter-teal"><i id="overfitTestBar" style="width:82%"></i></div><b id="overfitTestTxt">82%</b></div>
+      </article>
+
+      <article class="card mischief-card">
+        <span class="tag tag-violet">CHALLENGE 02</span>
+        <h4>Bias in the data</h4>
+        <div class="mini-art" aria-hidden="true">
+          <svg viewBox="0 0 240 128">
+            <rect x="14" y="14" width="212" height="100" rx="12" fill="#f3edff" stroke="#1d1a15" stroke-width="2.2"/>
+            <g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.8">
+              <rect x="32" y="36" width="34" height="24" rx="5"/><rect x="76" y="36" width="34" height="24" rx="5"/><rect x="120" y="36" width="34" height="24" rx="5"/>
+            </g>
+            <rect x="166" y="36" width="34" height="24" rx="5" fill="#fffaf0" stroke="#1d1a15" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <text x="32" y="84" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11" font-weight="700" fill="#4a443a" letter-spacing="1.2">TRAINING DATA: MOSTLY ONE KIND</text>
+            <path d="M183 84l13 16M196 84l-13 16" stroke="#d9483b" stroke-width="3" stroke-linecap="round"/>
+            <text x="32" y="102" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10.5" font-weight="700" fill="#b8430f" letter-spacing="1">MISSING VOICES → BIASED PREDICTIONS</text>
+          </svg>
+        </div>
+        <p>If the training data under-represents some people or situations, the model learns that skew and repeats it. <strong>Biased data in, biased predictions out.</strong></p>
+      </article>
+
+      <article class="card mischief-card">
+        <span class="tag tag-teal">CHALLENGE 03</span>
+        <h4>The black box</h4>
+        <div class="mini-art" aria-hidden="true">
+          <svg viewBox="0 0 240 128">
+            <rect x="14" y="14" width="212" height="100" rx="12" fill="#e4f6f2" stroke="#1d1a15" stroke-width="2.2"/>
+            <path d="M28 64h44M168 64h44" stroke="#1d1a15" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <rect x="78" y="34" width="84" height="60" rx="10" fill="#1d1a15"/>
+            <text x="120" y="77" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#f2c14e">?</text>
+            <text x="26" y="50" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#4a443a" letter-spacing="1">INPUT</text>
+            <text x="178" y="50" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#4a443a" letter-spacing="1">OUTPUT</text>
+            <text x="120" y="109" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10" font-weight="700" fill="#0a776b" letter-spacing="1">WHY THIS ANSWER?</text>
+          </svg>
+        </div>
+        <p>Powerful models can be hard to interpret. They give an answer, but not always a clear reason — a problem when a doctor, judge or bank needs to <em>explain</em> a decision.</p>
+      </article>
+    </div>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>01 · IN A NUTSHELL</span></div>
+  </section>
+
+  <!-- =====================================================================
+       02 · TYPES
+       ===================================================================== -->
+  <section class="page" id="types" data-caption="Three ways to learn: with an answer key, without one, or by trial, reward and penalty." data-tag="02 · Three ways">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">02</span> THE THREE WAYS MACHINES LEARN <span class="handbook-ref">Handbook p. 100</span></p>
+      <h2>Three flavours of <span class="hl">learning.</span></h2>
+      <p class="lede">Supervised, unsupervised and reinforcement learning all learn from experience — but they differ in one big question: <strong>what feedback does the machine get while learning?</strong></p>
+    </header>
+
+    <div class="type-grid">
+      <article class="type-card type-blue">
+        <div class="type-head">
+          <span class="type-num">A</span>
+          <span class="tag tag-blue">LABELED DATA</span>
+        </div>
+        <h3>Supervised learning</h3>
+        <p class="type-tagline">Learning with an answer key.</p>
+        <div class="type-art" aria-hidden="true">
+          <svg viewBox="0 0 280 120">
+            <rect x="12" y="28" width="88" height="62" rx="10" fill="#fffaf0" stroke="#1d1a15" stroke-width="2.4"/>
+            <rect x="26" y="42" width="28" height="20" rx="4" fill="#bfc8ff" stroke="#1d1a15" stroke-width="1.8"/>
+            <path d="M62 48h24M62 57h18" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round"/>
+            <text x="24" y="80" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#4a443a" letter-spacing="1">EMAIL</text>
+            <path d="M106 59h24" stroke="#1d1a15" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <path d="M128 52l8 7-8 7" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="142" y="28" width="58" height="62" rx="10" fill="#2f4bff" stroke="#1d1a15" stroke-width="2.4"/>
+            <text x="171" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#fffaf0">f</text>
+            <text x="171" y="77" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#dfe4ff" letter-spacing="1">LEARNS</text>
+            <path d="M206 59h18" stroke="#1d1a15" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <rect x="230" y="28" width="40" height="62" rx="10" fill="#ffe4d5" stroke="#1d1a15" stroke-width="2.4"/>
+            <path d="M240 66l7 7 13-17" fill="none" stroke="#b8430f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="250" y="82" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="8.5" font-weight="700" fill="#b8430f" letter-spacing=".6">SPAM</text>
+          </svg>
+        </div>
+        <p>The model learns from <strong>labelled data</strong>: every training example comes with the correct output. It learns a mapping from inputs to outputs, then predicts on unseen data.</p>
+        <dl class="type-facts">
+          <div><dt>Think of it as</dt><dd>Flashcards with the answers printed on the back.</dd></div>
+          <div><dt>Two main jobs</dt><dd><strong>Regression</strong> (continuous numbers) and <strong>classification</strong> (discrete labels).</dd></div>
+          <div><dt>Algorithms</dt><dd>Linear &amp; logistic regression, decision trees, support vector machines, neural networks.</dd></div>
+        </dl>
+      </article>
+
+      <article class="type-card type-orange">
+        <div class="type-head">
+          <span class="type-num">B</span>
+          <span class="tag tag-orange">UNLABELED DATA</span>
+        </div>
+        <h3>Unsupervised learning</h3>
+        <p class="type-tagline">Finding structure without labels.</p>
+        <div class="type-art" aria-hidden="true">
+          <svg viewBox="0 0 280 120">
+            <rect x="12" y="18" width="256" height="86" rx="12" fill="#fff6ef" stroke="#1d1a15" stroke-width="2.2" stroke-dasharray="6 5"/>
+            <g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.8">
+              <circle cx="56" cy="46" r="8"/><circle cx="80" cy="66" r="8"/><circle cx="48" cy="78" r="8"/>
+            </g>
+            <g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.8">
+              <circle cx="140" cy="42" r="8"/><circle cx="166" cy="58" r="8"/><circle cx="140" cy="78" r="8"/><circle cx="180" cy="84" r="8"/>
+            </g>
+            <g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.8">
+              <circle cx="224" cy="42" r="8"/><circle cx="238" cy="68" r="8"/><circle cx="214" cy="80" r="8"/>
+            </g>
+            <ellipse cx="62" cy="64" rx="38" ry="36" fill="none" stroke="#e85a1f" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>
+            <ellipse cx="158" cy="64" rx="44" ry="36" fill="none" stroke="#2f4bff" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>
+            <ellipse cx="224" cy="64" rx="30" ry="34" fill="none" stroke="#7b4dff" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>
+          </svg>
+        </div>
+        <p>The model gets <strong>unlabelled data</strong> — no “right answers”. It explores the data for hidden structure: natural groups (<strong>clusters</strong>), associations or a simpler representation.</p>
+        <dl class="type-facts">
+          <div><dt>Think of it as</dt><dd>Sorting a mixed fruit basket by similarity — nobody tells you the categories first.</dd></div>
+          <div><dt>Main job here</dt><dd><strong>Clustering</strong> — grouping similar, unlabelled examples.</dd></div>
+          <div><dt>Algorithms</dt><dd>K-Means, hierarchical clustering, principal component analysis (PCA), autoencoders.</dd></div>
+        </dl>
+      </article>
+
+      <article class="type-card type-violet">
+        <div class="type-head">
+          <span class="type-num">C</span>
+          <span class="tag tag-violet">REWARDS &amp; PENALTIES</span>
+        </div>
+        <h3>Reinforcement learning</h3>
+        <p class="type-tagline">Learning by doing, scoring and trying again.</p>
+        <div class="type-art" aria-hidden="true">
+          <svg viewBox="0 0 280 120">
+            <rect x="96" y="38" width="88" height="48" rx="14" fill="#7b4dff" stroke="#1d1a15" stroke-width="2.4"/>
+            <circle cx="124" cy="60" r="5.5" fill="#fffaf0"/><circle cx="156" cy="60" r="5.5" fill="#fffaf0"/>
+            <path d="M130 74c6 4 14 4 20 0" fill="none" stroke="#fffaf0" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M140 38V24" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round"/><circle cx="140" cy="20" r="5" fill="#f2c14e" stroke="#1d1a15" stroke-width="2"/>
+            <path d="M184 48c26-8 42 2 46 16M54 48c-20 8-30 22-26 38" fill="none" stroke="#1d1a15" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 7"/>
+            <rect x="200" y="74" width="68" height="28" rx="8" fill="#f2c14e" stroke="#1d1a15" stroke-width="2.2"/>
+            <text x="234" y="93" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11" font-weight="700" fill="#1d1a15">+10 REWARD</text>
+            <rect x="12" y="84" width="76" height="28" rx="8" fill="#ffe0d2" stroke="#1d1a15" stroke-width="2.2"/>
+            <text x="50" y="103" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11" font-weight="700" fill="#b8430f">−5 PENALTY</text>
+          </svg>
+        </div>
+        <p>An <strong>agent</strong> interacts with an <strong>environment</strong>. Every action earns a reward or a penalty; over many attempts it learns a <strong>policy</strong> that maximises cumulative reward.</p>
+        <dl class="type-facts">
+          <div><dt>Think of it as</dt><dd>Getting better at a video game by playing it — not by reading the manual.</dd></div>
+          <div><dt>Best for</dt><dd>Sequences of decisions: game-playing, robot control, navigation.</dd></div>
+          <div><dt>Algorithms</dt><dd>Q-learning, deep Q-networks, policy gradients, actor-critic methods.</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <h3 class="subhead"><span class="num">2.1</span> Side by side</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table of supervised, unsupervised and reinforcement learning">
+      <table class="compare-table">
+        <thead>
+          <tr><th scope="col">Compare</th><th scope="col">Supervised</th><th scope="col">Unsupervised</th><th scope="col">Reinforcement</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">What goes in?</th><td>Inputs <em>with</em> correct outputs (labelled data)</td><td>Inputs only, no labels</td><td>No fixed dataset — an agent acts in an environment</td></tr>
+          <tr><th scope="row">Feedback</th><td>“Here is the right answer.”</td><td>“Find structure on your own.”</td><td>Rewards and penalties after actions</td></tr>
+          <tr><th scope="row">Goal</th><td>Learn an input → output mapping to predict new data</td><td>Discover hidden patterns, groups or associations</td><td>Learn a policy that maximises long-term total reward</td></tr>
+          <tr><th scope="row">Typical output</th><td>A predicted number or class label</td><td>Clusters, groups, compressed features</td><td>A strategy / sequence of actions</td></tr>
+          <tr><th scope="row">Everyday example</th><td>Spam filter, house-price predictor</td><td>Grouping shoppers into segments</td><td>Robot learning to walk; game-playing AI</td></tr>
+          <tr><th scope="row">In Unit 6</th><td>Regression &amp; classification (KNN)</td><td>Clustering (K-Means)</td><td>Introduced on p. 100 for the big picture</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scroll-note">Swipe the table sideways to see all three columns →</p>
+
+    <div class="cap-point" data-caption="Quick check: ask what feedback the machine gets — labels, nothing, or rewards?" data-tag="02 · Quick check"></div>
+    <div class="activity" id="scenarioActivity">
+      <div class="activity-head">
+        <div>
+          <span class="tag tag-teal">QUICK CHECK · 6 SCENARIOS</span>
+          <h3>Which flavour of learning is this?</h3>
+          <p>Pick the learning type for each situation. Get it wrong and you will see why — no marks lost here.</p>
+        </div>
+        <div class="activity-score">
+          <strong id="scenarioScore">0 / 6</strong>
+          <span>sorted correctly</span>
+          <button class="mini-link" id="scenarioReset" type="button">Try again</button>
+        </div>
+      </div>
+      <div class="scenario-list" id="scenarioList">
+        <div class="scenario" data-scenario="s1" data-answer="S">
+          <p class="scenario-text"><span class="sc-num">01</span> A spam filter learns from 2,000 emails that people have already marked “spam” or “not spam”.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 1">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="scenario" data-scenario="s2" data-answer="U">
+          <p class="scenario-text"><span class="sc-num">02</span> A shopping app groups customers by similar buying habits — no groups were given in advance.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 2">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="scenario" data-scenario="s3" data-answer="R">
+          <p class="scenario-text"><span class="sc-num">03</span> A robot vacuum earns +1 for a clean patch and −1 for bumping into a table leg.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 3">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="scenario" data-scenario="s4" data-answer="U">
+          <p class="scenario-text"><span class="sc-num">04</span> A music app bundles songs into “late-night study” and “morning run” playlists without any genre labels.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 4">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="scenario" data-scenario="s5" data-answer="R">
+          <p class="scenario-text"><span class="sc-num">05</span> A chess engine improves by playing millions of games and earning +1 for every win.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 5">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="scenario" data-scenario="s6" data-answer="S">
+          <p class="scenario-text"><span class="sc-num">06</span> A bank predicts whether a loan applicant will default, using 5,000 past applications labelled “repaid” or “defaulted”.</p>
+          <div class="sc-choices" role="group" aria-label="Choose a learning type for scenario 6">
+            <button class="sc-btn" type="button" data-choice="S">Supervised</button>
+            <button class="sc-btn" type="button" data-choice="U">Unsupervised</button>
+            <button class="sc-btn" type="button" data-choice="R">Reinforcement</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>02 · THREE WAYS TO LEARN</span></div>
+  </section>
+
+  <!-- =====================================================================
+       03 · REGRESSION
+       ===================================================================== -->
+  <section class="page" id="regression" data-caption="Supervised learning has two jobs: predict a number with regression, or predict a category with classification." data-tag="03 · Regression">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">03</span> SUPERVISED LEARNING · PART 1 <span class="handbook-ref">Handbook pp. 101–108</span></p>
+      <h2>Drawing <span class="hl">the line.</span></h2>
+      <p class="lede">Regression is supervised learning for <strong>continuous answers</strong> — how much, how many, how high? Before fitting a line, we ask an even simpler question: do the two quantities even move together?</p>
+    </header>
+
+    <div class="split-def">
+      <article class="split-card sc-blue">
+        <span class="tag tag-blue">REGRESSION</span>
+        <h3>Predict a <em>number</em></h3>
+        <p>Outputs are continuous — any value on a scale.</p>
+        <div class="split-examples"><span>marks</span><span>temperature</span><span>salary</span><span>price</span><span>height</span><span>sales</span></div>
+        <p class="split-sample">“How many marks will a student score after 6 hours of study?”</p>
+      </article>
+      <article class="split-card sc-orange">
+        <span class="tag tag-orange">CLASSIFICATION</span>
+        <h3>Predict a <em>category</em></h3>
+        <p>Outputs are discrete labels — one of a fixed set of classes.</p>
+        <div class="split-examples"><span>spam / not spam</span><span>pass / fail</span><span>paper / plastic</span><span>cat / dog</span><span>fraud / genuine</span><span>disease / no disease</span></div>
+        <p class="split-sample">“Will this email land in the spam folder?”</p>
+      </article>
+    </div>
+
+    <h3 class="subhead" id="correlation"><span class="num">3.1</span> Correlation: do they move together?</h3>
+    <div class="cap-point" data-caption="Correlation asks a simple question: when one variable changes, does the other tend to move too?" data-tag="03 · Correlation">
+      <p class="body-copy"><strong>Correlation</strong> measures the strength and direction of a <em>linear</em> relationship between two quantitative variables, like price and sales. If a change in one variable tends to be accompanied by a change in the other, they are correlated. The number that summarises this is <strong>Pearson's correlation coefficient, r</strong>.</p>
+    </div>
+
+    <div class="cards three tight">
+      <article class="card corr-type">
+        <div class="corr-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 74"><path d="M16 60V14M16 60h190" stroke="#1d1a15" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.4"><circle cx="42" cy="52" r="4.5"/><circle cx="66" cy="48" r="4.5"/><circle cx="88" cy="40" r="4.5"/><circle cx="112" cy="36" r="4.5"/><circle cx="134" cy="29" r="4.5"/><circle cx="154" cy="26" r="4.5"/><circle cx="174" cy="20" r="4.5"/><circle cx="190" cy="16" r="4.5"/></g></svg>
+        </div>
+        <h4>Positive correlation</h4>
+        <p>Both variables move in the same direction: as x increases, y also tends to increase. <em>r</em> is between 0 and +1.</p>
+      </article>
+      <article class="card corr-type">
+        <div class="corr-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 74"><path d="M16 60V14M16 60h190" stroke="#1d1a15" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.4"><circle cx="42" cy="18" r="4.5"/><circle cx="64" cy="22" r="4.5"/><circle cx="88" cy="28" r="4.5"/><circle cx="110" cy="33" r="4.5"/><circle cx="132" cy="39" r="4.5"/><circle cx="154" cy="45" r="4.5"/><circle cx="174" cy="50" r="4.5"/><circle cx="192" cy="54" r="4.5"/></g></svg>
+        </div>
+        <h4>Negative correlation</h4>
+        <p>Variables move in opposite directions: as x increases, y tends to decrease. <em>r</em> is between 0 and −1.</p>
+      </article>
+      <article class="card corr-type">
+        <div class="corr-diagram" aria-hidden="true">
+          <svg viewBox="0 0 220 74"><path d="M16 60V14M16 60h190" stroke="#1d1a15" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.4"><circle cx="38" cy="24" r="4.5"/><circle cx="70" cy="46" r="4.5"/><circle cx="92" cy="18" r="4.5"/><circle cx="106" cy="44" r="4.5"/><circle cx="126" cy="28" r="4.5"/><circle cx="146" cy="50" r="4.5"/><circle cx="162" cy="20" r="4.5"/><circle cx="190" cy="42" r="4.5"/></g></svg>
+        </div>
+        <h4>Zero correlation</h4>
+        <p>No apparent <em>linear</em> relationship: changes in x do not predict changes in y. <em>r</em> is close to 0.</p>
+      </article>
+    </div>
+
+    <div class="lab" id="lab-correlation">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 02</span>
+        <span class="lab-name">Correlation explorer</span>
+        <span class="lab-hint">Switch the cloud, read the r</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-panel">
+          <div class="seg seg-small" id="corrTabs" role="group" aria-label="Choose a correlation preset">
+            <button class="seg-btn is-active" type="button" data-corr="0.9" aria-pressed="true">Strong +</button>
+            <button class="seg-btn" type="button" data-corr="0.4" aria-pressed="false">Weak +</button>
+            <button class="seg-btn" type="button" data-corr="0" aria-pressed="false">Zero</button>
+            <button class="seg-btn" type="button" data-corr="-0.6" aria-pressed="false">Weak −</button>
+            <button class="seg-btn" type="button" data-corr="-0.92" aria-pressed="false">Strong −</button>
+          </div>
+          <div class="plot-box">
+            <span class="plot-tag">x → y · 26 observations</span>
+            <canvas id="corrCanvas" role="img" aria-label="Scatter plot of 26 observations showing the selected correlation preset"></canvas>
+          </div>
+          <p class="plot-help">Each dot is one observation. Switch presets and watch the cloud change shape.</p>
+        </div>
+        <aside class="lab-panel lab-side">
+          <div class="r-readout">
+            <span class="stat-label">PEARSON'S r</span>
+            <strong id="corrR">+0.90</strong>
+            <p id="corrWord">Strong positive correlation</p>
+          </div>
+          <div class="r-line" aria-hidden="true">
+            <div class="r-track"><i id="corrMarker" style="left:95%"></i></div>
+            <div class="r-scale"><span>−1</span><span>−0.5</span><span>0</span><span>+0.5</span><span>+1</span></div>
+          </div>
+          <p class="side-text" id="corrDesc">As x increases, y tends to increase strongly.</p>
+          <div class="legend">
+            <span><i class="dot dot-blue"></i> observation</span>
+            <span><i class="line-key"></i> trend line</span>
+          </div>
+          <div class="side-note"><strong>Remember:</strong> r only measures a <em>linear</em> relationship. A strong curved pattern can still have r near 0.</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4 class="mini-head">Pearson's r · the formula</h4>
+        <div class="formula">
+          r = <span class="frac"><span>n(Σxy) − (Σx)(Σy)</span><span>√( [nΣx² − (Σx)²] · [nΣy² − (Σy)²] )</span></span>
+        </div>
+        <ul class="tick-list">
+          <li><strong>r = +1</strong> — perfect positive correlation</li>
+          <li><strong>r = 0</strong> — no linear correlation</li>
+          <li><strong>r = −1</strong> — perfect negative correlation</li>
+        </ul>
+        <p class="small-muted">The sign tells you the direction; the size tells you the strength. r = +0.35 and r = −0.35 are equally strong, just opposite in direction.</p>
+      </div>
+      <div>
+        <h4 class="mini-head">When is Pearson's r appropriate?</h4>
+        <ol class="num-list">
+          <li>Both variables are measured on an <strong>interval or ratio</strong> scale.</li>
+          <li>The variables are approximately <strong>normally distributed</strong>.</li>
+          <li>The relationship is <strong>linear</strong>.</li>
+          <li>There are <strong>no extreme outliers</strong> distorting the pattern.</li>
+        </ol>
+        <p class="small-muted">If these conditions fail, r can mislead you. A single outlier can pull the coefficient up or down dramatically.</p>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Remember: correlation does not prove causation." data-tag="03 · Exam trap"></div>
+    <div class="callout trap">
+      <div class="co-ico"><svg class="icon"><use href="#i-alert"/></svg></div>
+      <div>
+        <span class="co-label">Exam trap · correlation ≠ causation</span>
+        <p><strong>Causation</strong> means one event actually causes the other. Correlation only says the two move together — a hidden third factor may be driving both. Hot weather makes people buy more sunscreen <em>and</em> more ice cream, but sunscreen does not cause ice cream sales. Smoking is correlated with alcoholism, but smoking does not cause alcoholism. <strong>Correlation is not causation.</strong></p>
+      </div>
+    </div>
+
+    <details class="work">
+      <summary><span class="work-badge">WORKED EXAMPLE</span> Pearson's r for age and weight (n = 6) <span class="work-toggle" aria-hidden="true">+</span></summary>
+      <div class="work-body">
+        <p>The handbook gives six people's ages (x) and weights (y). Instead of re-adding every row, use these summary totals:</p>
+        <div class="work-table-wrap">
+          <table class="work-table">
+            <thead><tr><th>n</th><th>Σx</th><th>Σy</th><th>Σxy</th><th>Σx²</th><th>Σy²</th></tr></thead>
+            <tbody><tr><td>6</td><td>202</td><td>409</td><td>13,937</td><td>7,280</td><td>28,365</td></tr></tbody>
+          </table>
+        </div>
+        <ol class="calc-steps">
+          <li><span class="calc-label">Numerator</span> n(Σxy) − (Σx)(Σy) = 6(13,937) − 202(409) = 83,622 − 82,618 = <strong>1,004</strong></li>
+          <li><span class="calc-label">First bracket</span> nΣx² − (Σx)² = 6(7,280) − 202² = 43,680 − 40,804 = <strong>2,876</strong></li>
+          <li><span class="calc-label">Second bracket</span> nΣy² − (Σy)² = 6(28,365) − 409² = 170,190 − 167,281 = <strong>2,909</strong></li>
+          <li><span class="calc-label">Denominator</span> √(2,876 × 2,909) = √8,366,284 ≈ <strong>2,892.45</strong></li>
+          <li><span class="calc-label">Result</span> r = 1,004 ÷ 2,892.45 ≈ <strong>0.35</strong></li>
+        </ol>
+        <p class="work-answer"><strong>Interpretation:</strong> r ≈ +0.35 — a weak positive linear correlation between age and weight in this small group. Not every strong-looking number is meaningful; with n = 6, a single outlier could change this a lot.</p>
+      </div>
+    </details>
+
+    <h3 class="subhead" id="line-equation"><span class="num">3.2</span> Regression: fitting the line</h3>
+    <div class="cap-point" data-caption="Regression draws a line through the data: y equals a plus bx plus e." data-tag="03 · The line">
+      <p class="body-copy"><strong>Regression</strong> is a statistical technique that models the relationship between a <strong>dependent variable</strong> and one or more <strong>independent variables</strong>, so we can predict the dependent one. With one predictor it is <strong>simple linear regression</strong>; with two or more it is <strong>multiple linear regression</strong>.</p>
+    </div>
+
+    <div class="equation-strip">
+      <div class="equation-main">y = a + bx + e</div>
+      <div class="equation-parts">
+        <div><span class="ep-sym">y</span><strong>Dependent variable</strong><small>What we want to predict — also called the response or explained variable.</small></div>
+        <div><span class="ep-sym">x</span><strong>Independent variable</strong><small>The predictor or explanatory variable used to make the prediction.</small></div>
+        <div><span class="ep-sym">a</span><strong>Intercept</strong><small>Where the line crosses the y-axis — the predicted y when x = 0.</small></div>
+        <div><span class="ep-sym">b</span><strong>Slope</strong><small>Change in y for each one-unit increase in x. Also called the regression coefficient.</small></div>
+        <div><span class="ep-sym">e</span><strong>Error / residual</strong><small>The gap between the actual y and the predicted ŷ: e = y − ŷ.</small></div>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Take the controls: adjust the line and watch the squared residuals shrink." data-tag="03 · Line fitter"></div>
+    <div class="lab" id="lab-linefit">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 03</span>
+        <span class="lab-name">Line fitter</span>
+        <span class="lab-hint">Drag points · tune the line · beat the machine</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-panel">
+          <div class="plot-box">
+            <span class="plot-tag">Study hours → Marks (synthetic class data)</span>
+            <canvas id="regCanvas" role="img" aria-label="Scatter plot of study hours against marks with a draggable fitted line and optional squared residuals" tabindex="0"></canvas>
+          </div>
+          <p class="plot-help">Drag any blue dot to change the data. The dashed gold line is the least-squares best fit.</p>
+          <div class="inline-row">
+            <label class="switch"><input type="checkbox" id="regResiduals" checked><span class="switch-ui"></span><span>Show squared residuals</span></label>
+            <span class="badge-best" id="regBadge" hidden>★ Within 2% of best fit!</span>
+          </div>
+        </div>
+        <aside class="lab-panel lab-side">
+          <div class="control">
+            <div class="control-head"><label for="regSlope">Slope (b)</label><output id="regSlopeVal" class="val" for="regSlope">2.5</output></div>
+            <input class="range range-blue" id="regSlope" type="range" min="-2" max="12" step="0.1" value="2.5">
+          </div>
+          <div class="control">
+            <div class="control-head"><label for="regIntercept">Intercept (a)</label><output id="regInterceptVal" class="val" for="regIntercept">40</output></div>
+            <input class="range range-blue" id="regIntercept" type="range" min="0" max="80" step="1" value="40">
+          </div>
+          <div class="formula formula-mini" id="regEq" aria-live="polite">marks = 40.0 + 2.5 × hours</div>
+          <div class="stats two-col">
+            <div class="stat"><span>Your SSE</span><b id="regSSE">—</b></div>
+            <div class="stat"><span>Best possible</span><b id="regBestSSE">—</b></div>
+          </div>
+          <div class="stat wide"><span>Prediction at 6.5 hours</span><b id="regPred">— marks</b></div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="regSnap" type="button">Snap to best fit</button>
+            <button class="btn btn-ghost btn-sm" id="regReset" type="button">Reset</button>
+          </div>
+          <p class="side-text">SSE = Σ(y − ŷ)². The least-squares line makes this sum as small as possible. Can you match it by hand?</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4 class="mini-head">Finding the line · least squares</h4>
+        <p>Which line is “best”? The one that makes the total squared vertical gap between each observed point and the line as small as possible.</p>
+        <div class="formula formula-mini">SSE = Σ (y<sub>i</sub> − ŷ<sub>i</sub>)² &nbsp;→&nbsp; minimise</div>
+        <ul class="tick-list">
+          <li>Residuals are squared so positive and negative gaps don't cancel out.</li>
+          <li>Squaring punishes large misses much more than small ones.</li>
+          <li>The least-squares line always passes through the mean point <strong>(x̄, ȳ)</strong>.</li>
+        </ul>
+        <div class="callout tip compact">
+          <div class="co-ico"><svg class="icon"><use href="#i-spark"/></svg></div>
+          <div><span class="co-label">Use it like this</span><p>If the model says <span class="math">marks = 25 + 6.5 × hours</span>, then 4 study hours predict <span class="math">25 + 6.5(4) = 51 marks</span>. The slope 6.5 means each extra hour is associated with about 6.5 more marks.</p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-head">Two sizes of linear regression</h4>
+        <div class="table-wrap mini-table-wrap">
+          <table class="mini-table">
+            <thead><tr><th scope="col">Type</th><th scope="col">Predictors</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Simple</strong></td><td>One independent variable</td><td>Marks from study hours</td></tr>
+              <tr><td><strong>Multiple</strong></td><td>Two or more independent variables</td><td>Salary from experience, education and role</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 class="mini-head spaced">Where regression is used</h4>
+        <div class="pill-cloud">
+          <span>Market analysis</span><span>Sales forecasting</span><span>Salary prediction</span><span>Sports analysis</span><span>Medical research</span>
+        </div>
+        <div class="pros-cons">
+          <div class="pros"><strong>Advantages</strong><ul><li>Simple and easy to implement</li><li>Efficient to train</li><li>Easy to interpret slope and intercept</li></ul></div>
+          <div class="cons"><strong>Limitations</strong><ul><li>Sensitive to outliers</li><li>Only captures linear relationships</li><li>Needs correlation to make sense</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout trap">
+      <div class="co-ico"><svg class="icon"><use href="#i-alert"/></svg></div>
+      <div>
+        <span class="co-label">Exam traps · regression</span>
+        <p><strong>1. No correlation → don't force a line.</strong> If variables change independently, regression won't give meaningful predictions. <strong>2. Curves exist.</strong> A straight line can't capture a strong non-linear pattern — polynomial or non-linear regression may fit better. <strong>3. Outliers pull the line.</strong> One extreme point can tilt the slope. <strong>4. Watch the assumptions.</strong> Linearity, independent errors and no severe multicollinearity matter. <strong>5. Don't extrapolate wildly.</strong> A line fitted to 1–9 hours of study should not be trusted at 40 hours.</p>
+      </div>
+    </div>
+
+    <details class="work code-work">
+      <summary><span class="work-badge">ADVANCED LEARNERS</span> Python: simple linear regression from scratch <span class="work-toggle" aria-hidden="true">+</span></summary>
+      <div class="work-body">
+        <p class="small-muted">Adapted from the handbook's advanced-learner activity (p. 107). It computes the slope and intercept using means, standard deviations and covariance, then draws the line.</p>
+        <pre class="code-block"><code><span class="c-k">import</span> numpy <span class="c-k">as</span> np
+<span class="c-k">import</span> matplotlib.pyplot <span class="c-k">as</span> plt
+
+<span class="c-c"># Sample data</span>
+x = np.array([<span class="c-n">1</span>, <span class="c-n">2</span>, <span class="c-n">3</span>, <span class="c-n">4</span>, <span class="c-n">5</span>])
+y = np.array([<span class="c-n">2</span>, <span class="c-n">4</span>, <span class="c-n">5</span>, <span class="c-n">4</span>, <span class="c-n">5</span>])
+
+x_mean, y_mean = np.mean(x), np.mean(y)
+x_std, y_std = np.std(x), np.std(y)
+
+<span class="c-c"># Slope and intercept</span>
+covariance = np.sum((x - x_mean) * (y - y_mean)) / (<span class="c-f">len</span>(x) - <span class="c-n">1</span>)
+slope = covariance / (x_std ** <span class="c-n">2</span>)
+intercept = y_mean - slope * x_mean
+y_pred = slope * x + intercept
+
+plt.scatter(x, y)
+plt.plot(x, y_pred, color=<span class="c-s">'red'</span>)
+plt.xlabel(<span class="c-s">'x'</span>); plt.ylabel(<span class="c-s">'y'</span>)
+plt.title(<span class="c-s">'Simple Linear Regression'</span>)
+plt.show()
+<span class="c-f">print</span>(<span class="c-s">f"Slope: {slope:.2f}, Intercept: {intercept:.2f}"</span>)</code></pre>
+      </div>
+    </details>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>03 · REGRESSION</span></div>
+  </section>
+
+  <!-- =====================================================================
+       04 · CLASSIFICATION + KNN
+       ===================================================================== -->
+  <section class="page" id="classification" data-caption="Classification predicts a label. The machine learns from labelled examples, then sorts something new." data-tag="04 · Classification">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">04</span> SUPERVISED LEARNING · PART 2 <span class="handbook-ref">Handbook pp. 108–112</span></p>
+      <h2>Sorting into <span class="hl">the right box.</span></h2>
+      <p class="lede">Classification predicts a <strong>label</strong>, not a number. The model learns from labelled examples and then assigns a class to something it has never seen before.</p>
+    </header>
+
+    <div class="waste-block">
+      <div class="waste-copy">
+        <span class="tag tag-orange">EVERYDAY EXAMPLE · HANDBOOK p. 108</span>
+        <h3>Four bins, four labels</h3>
+        <p>Your society separates waste into paper, metal, plastic and food. Each item is sorted into a predefined class and labelled. A classification model does exactly this — except it learns the sorting rule from examples.</p>
+        <p class="small-muted">A <strong>feature</strong> is a clue about the item (material, colour, weight); a <strong>class</strong> is the label we want to predict (paper, metal, plastic, food).</p>
+      </div>
+      <div class="bins-visual" aria-label="Items sorted into four labelled bins: paper, metal, plastic and food">
+        <div class="bin-item bi-1"><span>Newspaper</span><i></i></div>
+        <div class="bin-item bi-2"><span>Cold-drink can</span><i></i></div>
+        <div class="bin-item bi-3"><span>Water bottle</span><i></i></div>
+        <div class="bin-item bi-4"><span>Banana peel</span><i></i></div>
+        <div class="bin bin-blue">
+          <div class="bin-lid"></div>
+          <div class="bin-body"><span class="bin-arrow">↓</span><strong>PAPER</strong></div>
+        </div>
+        <div class="bin bin-orange">
+          <div class="bin-lid"></div>
+          <div class="bin-body"><span class="bin-arrow">↓</span><strong>METAL</strong></div>
+        </div>
+        <div class="bin bin-violet">
+          <div class="bin-lid"></div>
+          <div class="bin-body"><span class="bin-arrow">↓</span><strong>PLASTIC</strong></div>
+        </div>
+        <div class="bin bin-teal">
+          <div class="bin-lid"></div>
+          <div class="bin-body"><span class="bin-arrow">↓</span><strong>FOOD</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="num">4.1</span> The five words behind every classifier</h3>
+    <div class="vocab-grid">
+      <div class="vocab"><span class="vocab-num">01</span><strong>Classes / categories</strong><p>The distinct labels the model chooses between. With two classes it is binary (e.g. spam / not spam).</p></div>
+      <div class="vocab"><span class="vocab-num">02</span><strong>Features / attributes</strong><p>The clues that describe each example: words in an email, its sender, its subject line.</p></div>
+      <div class="vocab"><span class="vocab-num">03</span><strong>Training data</strong><p>Labelled examples — inputs paired with their correct class — that the model learns from.</p></div>
+      <div class="vocab"><span class="vocab-num">04</span><strong>Classification model</strong><p>The learned rule that maps an example's features to a class label.</p></div>
+      <div class="vocab"><span class="vocab-num">05</span><strong>Prediction / inference</strong><p>Using the trained model to assign a class to a new, unseen example.</p></div>
+    </div>
+
+    <div class="cap-point" data-caption="Number or category? That one question tells regression and classification apart." data-tag="04 · Number or label?"></div>
+    <div class="activity" id="clfActivity">
+      <div class="activity-head">
+        <div>
+          <span class="tag tag-blue">QUICK CHECK · 4 CARDS</span>
+          <h3>Regression or classification?</h3>
+          <p>Ask: is the output a quantity on a continuous scale, or a category from a fixed set?</p>
+        </div>
+        <div class="activity-score"><strong id="clfScore">0 / 4</strong><span>correct</span></div>
+      </div>
+      <div class="clf-grid">
+        <div class="clf-card" data-clfcard data-answer="reg">
+          <p class="clf-q"><span>01</span> Predict tomorrow's temperature in °C.</p>
+          <div class="sc-choices" role="group" aria-label="Choose regression or classification for card 1">
+            <button class="sc-btn" type="button" data-choice="reg">Regression</button>
+            <button class="sc-btn" type="button" data-choice="clf">Classification</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="clf-card" data-clfcard data-answer="clf">
+          <p class="clf-q"><span>02</span> Put an email in “spam” or “not spam”.</p>
+          <div class="sc-choices" role="group" aria-label="Choose regression or classification for card 2">
+            <button class="sc-btn" type="button" data-choice="reg">Regression</button>
+            <button class="sc-btn" type="button" data-choice="clf">Classification</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="clf-card" data-clfcard data-answer="reg">
+          <p class="clf-q"><span>03</span> Estimate a car's resale price in rupees.</p>
+          <div class="sc-choices" role="group" aria-label="Choose regression or classification for card 3">
+            <button class="sc-btn" type="button" data-choice="reg">Regression</button>
+            <button class="sc-btn" type="button" data-choice="clf">Classification</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+        <div class="clf-card" data-clfcard data-answer="clf">
+          <p class="clf-q"><span>04</span> Decide whether a student will “pass” or “fail”.</p>
+          <div class="sc-choices" role="group" aria-label="Choose regression or classification for card 4">
+            <button class="sc-btn" type="button" data-choice="reg">Regression</button>
+            <button class="sc-btn" type="button" data-choice="clf">Classification</button>
+          </div>
+          <p class="sc-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="num">4.2</span> Four flavours of classification</h3>
+    <div class="clf-types">
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.6"><circle cx="48" cy="28" r="8"/><circle cx="76" cy="48" r="8"/><circle cx="42" cy="52" r="8"/></g><g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.6"><circle cx="128" cy="30" r="8"/><circle cx="152" cy="48" r="8"/><circle cx="174" cy="24" r="8"/></g><path d="M102 12v50" stroke="#1d1a15" stroke-width="2" stroke-dasharray="3 5"/><text x="42" y="71" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#4a443a">CLASS A</text><text x="136" y="71" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9.5" font-weight="700" fill="#4a443a">CLASS B</text></svg>
+        </div>
+        <span class="tag tag-blue">TWO LABELS</span>
+        <h4>Binary classification</h4>
+        <p>Exactly two possible classes: yes/no, true/false, 0/1.</p>
+        <p class="clf-ex"><strong>Examples:</strong> spam / not spam · buy / not buy · cancer detected / not detected · pass / fail.</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.6"><circle cx="30" cy="38" r="8"/><circle cx="48" cy="22" r="8"/></g><g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.6"><circle cx="92" cy="34" r="8"/><circle cx="108" cy="52" r="8"/></g><g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.6"><circle cx="150" cy="26" r="8"/><circle cx="168" cy="46" r="8"/></g><g fill="#12a594" stroke="#1d1a15" stroke-width="1.6"><circle cx="188" cy="32" r="8"/></g></svg>
+        </div>
+        <span class="tag tag-orange">3+ LABELS</span>
+        <h4>Multi-class classification</h4>
+        <p>More than two classes, and each example belongs to exactly one of them.</p>
+        <p class="clf-ex"><strong>Examples:</strong> face classification · plant species · optical character recognition · image classification into thousands of classes.</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><rect x="24" y="12" width="56" height="44" rx="7" fill="#fffaf0" stroke="#1d1a15" stroke-width="2.2"/><path d="M30 48l14-16 10 9 8-10 12 17z" fill="#bfc8ff" stroke="#1d1a15" stroke-width="1.6"/><circle cx="64" cy="24" r="5" fill="#f2c14e" stroke="#1d1a15" stroke-width="1.6"/><g font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="10.5" font-weight="700"><rect x="96" y="12" width="90" height="18" rx="9" fill="#ffe1d2" stroke="#1d1a15" stroke-width="1.6"/><text x="108" y="25" fill="#b8430f">bicycle ✓</text><rect x="96" y="35" width="76" height="18" rx="9" fill="#d9f4ef" stroke="#1d1a15" stroke-width="1.6"/><text x="108" y="48" fill="#0a776b">apple ✓</text><rect x="108" y="58" width="76" height="16" rx="8" fill="#e9e1ff" stroke="#1d1a15" stroke-width="1.6" opacity=".0"/></g><text x="96" y="69" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9" font-weight="700" fill="#4a443a" letter-spacing=".6">ONE PHOTO → MANY TAGS</text></svg>
+        </div>
+        <span class="tag tag-violet">MANY LABELS EACH</span>
+        <h4>Multi-label classification</h4>
+        <p>One example can belong to several labels at once.</p>
+        <p class="clf-ex"><strong>Example:</strong> a single photo may contain a bicycle, an apple and a person — all at the same time.</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.5"><circle cx="24" cy="30" r="6"/><circle cx="42" cy="24" r="6"/><circle cx="58" cy="34" r="6"/><circle cx="36" cy="44" r="6"/><circle cx="60" cy="52" r="6"/><circle cx="22" cy="54" r="6"/><circle cx="78" cy="26" r="6"/><circle cx="82" cy="46" r="6"/><circle cx="46" cy="58" r="6"/><circle cx="68" cy="62" r="4.5"/><circle cx="30" cy="64" r="4.5"/></g><circle cx="146" cy="40" r="9" fill="#ff6b2c" stroke="#1d1a15" stroke-width="2"/><text x="128" y="68" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9" font-weight="700" fill="#b8430f" letter-spacing=".6">RARE CLASS</text><text x="22" y="15" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="9" font-weight="700" fill="#4a443a" letter-spacing=".6">MAJORITY</text></svg>
+        </div>
+        <span class="tag tag-teal">UNEQUAL CLASSES</span>
+        <h4>Imbalanced classification</h4>
+        <p>Class labels are distributed unequally — a majority class versus a minority class.</p>
+        <p class="clf-ex"><strong>Examples:</strong> fraud detection · outlier detection · rare disease tests. <em>Trap:</em> a model can score 99% accuracy by always guessing the majority class and still be useless.</p>
+      </article>
+    </div>
+
+    <h3 class="subhead" id="knn"><span class="num">4.3</span> K-Nearest Neighbours (KNN)</h3>
+    <div class="cap-point" data-caption="K-Nearest Neighbours asks: who are the K most similar examples I already know?" data-tag="04 · K-Nearest Neighbours">
+      <p class="body-copy"><strong>KNN</strong> is a simple, non-parametric supervised learning algorithm built on one idea: <strong>proximity</strong>. To classify a new point, find the K labelled training points closest to it and let them vote. It can also be used for regression (take the average of the K nearest values), but here we focus on classification.</p>
+    </div>
+
+    <div class="callout tip compact">
+      <div class="co-ico"><svg class="icon"><use href="#i-spark"/></svg></div>
+      <div><span class="co-label">One-line intuition</span><p>“Tell me who your K nearest neighbours are, and I'll tell you what you are.” No training phase, no fancy equation — just measure, pick neighbours, count votes.</p></div>
+    </div>
+
+    <div class="cap-point" data-caption="Move the new student, change K, and watch the decision boundary redraw itself." data-tag="04 · KNN playground"></div>
+    <div class="lab" id="lab-knn">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 04</span>
+        <span class="lab-name">KNN playground</span>
+        <span class="lab-hint">Click or drag on the plot to move the new student</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-panel">
+          <div class="plot-box">
+            <span class="plot-tag">Study hours × Attendance → Pass or At risk?</span>
+            <canvas id="knnCanvas" role="img" aria-label="K-nearest-neighbours scatter plot with labelled training points, a draggable query point and coloured decision regions" tabindex="0"></canvas>
+          </div>
+          <p class="plot-help">The star is a new student with no label yet. Teal circles are “Pass”, orange diamonds are “At risk”. Drag the star — or just click anywhere on the plot. Keyboard: focus the plot and use the arrow keys.</p>
+          <div class="inline-row">
+            <label class="switch"><input type="checkbox" id="knnRegions" checked><span class="switch-ui"></span><span>Show decision regions</span></label>
+            <span class="legend-inline"><i class="shape-dot"></i> Pass <i class="shape-diamond"></i> At risk <i class="shape-star"></i> New student</span>
+          </div>
+        </div>
+        <aside class="lab-panel lab-side">
+          <div class="control">
+            <div class="control-head"><label for="knnK">Number of neighbours (K)</label><output id="knnKVal" class="val" for="knnK">5</output></div>
+            <input class="range range-blue" id="knnK" type="range" min="1" max="9" step="2" value="5">
+            <div class="range-ticks" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span></div>
+          </div>
+          <div class="result-box" id="knnResult" aria-live="polite">
+            <span class="stat-label">PREDICTED LABEL</span>
+            <strong id="knnPred">PASS</strong>
+            <p id="knnPredSub">3 of 5 nearest neighbours voted Pass.</p>
+          </div>
+          <div class="votes-label">HOW THE K NEIGHBOURS VOTED</div>
+          <div class="votes" id="knnVotes"></div>
+          <p class="side-text" id="knnTip">Try K = 1, then K = 9. Small K listens to one neighbour and creates wiggly boundaries; large K smooths them out.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4 class="mini-head">How KNN classifies a new point</h4>
+        <ol class="steps">
+          <li class="step"><strong>Choose K</strong> — the number of neighbours allowed to vote. (Often an odd number, to avoid ties.)</li>
+          <li class="step"><strong>Measure distance</strong> from the new point to every training point. Usually Euclidean distance:<br><span class="formula formula-inline">d = √((x₂ − x₁)² + (y₂ − y₁)²)</span></li>
+          <li class="step"><strong>Pick the K nearest neighbours</strong> — the K points with the smallest distances.</li>
+          <li class="step"><strong>Count the votes</strong> — how many of those K belong to each class.</li>
+          <li class="step"><strong>Assign the majority class</strong> — the new point gets the label with the most votes.</li>
+        </ol>
+        <p class="small-muted">There is no separate training phase: the “model” is simply the stored training data. That is why KNN is called a <strong>lazy</strong> or <strong>instance-based</strong> learner.</p>
+      </div>
+      <div>
+        <h4 class="mini-head">Strengths and limits</h4>
+        <div class="pros-cons stacked">
+          <div class="pros"><strong>Advantages</strong><ul><li>Easy to understand and implement</li><li>No explicit training phase</li><li>Works for both classification and regression</li><li>Fairly robust to noisy data</li></ul></div>
+          <div class="cons"><strong>Limitations</strong><ul><li>Computationally expensive on large datasets (it compares everything)</li><li>Sensitive to the choice of K and the distance metric</li><li>Needs careful preprocessing and feature scaling — a big-number feature would dominate the distance</li><li>Struggles in high dimensions (the “curse of dimensionality”)</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="callout exam compact">
+        <div class="co-ico"><svg class="icon"><use href="#i-alert"/></svg></div>
+        <div>
+          <span class="co-label">Exam tips · choosing K</span>
+          <ul class="tick-list tight">
+            <li><strong>Small K</strong> (e.g. 1) follows individual noisy points → jagged boundary, risk of overfitting.</li>
+            <li><strong>Large K</strong> smooths things out too much → underfitting; every query starts seeing far-away classes.</li>
+            <li><strong>Odd K</strong> in binary classification reduces the chance of a tie.</li>
+            <li>Always <strong>scale features</strong> first (e.g. StandardScaler) so all features contribute fairly to distance.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-head">Where KNN is used</h4>
+        <div class="pill-cloud"><span>Image recognition &amp; classification</span><span>Recommendation systems</span><span>Healthcare diagnostics</span><span>Text mining &amp; sentiment analysis</span><span>Anomaly detection</span></div>
+        <div class="callout def compact">
+          <div class="co-ico"><svg class="icon"><use href="#i-info"/></svg></div>
+          <div><span class="co-label">Don't confuse the two K's</span><p><strong>KNN</strong> = K <em>Neighbours</em>, supervised, needs labels. <strong>K-Means</strong> = K <em>clusters</em> built from means, unsupervised, no labels. We meet K-Means in the next section.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <details class="work code-work">
+      <summary><span class="work-badge">ADVANCED LEARNERS</span> Python: preprocessing for KNN with scikit-learn <span class="work-toggle" aria-hidden="true">+</span></summary>
+      <div class="work-body">
+        <p class="small-muted">Adapted from the handbook's KNN activity (p. 112). Feature scaling is essential: StandardScaler puts every feature on a comparable scale before distances are measured.</p>
+        <pre class="code-block"><code><span class="c-k">import</span> pandas <span class="c-k">as</span> pd
+<span class="c-k">from</span> sklearn.model_selection <span class="c-k">import</span> train_test_split
+<span class="c-k">from</span> sklearn.preprocessing <span class="c-k">import</span> StandardScaler
+<span class="c-k">from</span> sklearn.neighbors <span class="c-k">import</span> KNeighborsClassifier
+
+data = pd.read_csv(<span class="c-s">'user_data.csv'</span>)
+X = data.iloc[:, [<span class="c-n">2</span>, <span class="c-n">3</span>]].values   <span class="c-c"># features</span>
+y = data.iloc[:, <span class="c-n">4</span>].values        <span class="c-c"># labels</span>
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="c-n">0.25</span>, random_state=<span class="c-n">0</span>)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)   <span class="c-c"># learn scale on train</span>
+X_test  = scaler.transform(X_test)        <span class="c-c"># reuse the same scale</span>
+
+model = KNeighborsClassifier(n_neighbors=<span class="c-n">5</span>)
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)</code></pre>
+      </div>
+    </details>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>04 · CLASSIFICATION &amp; KNN</span></div>
+  </section>
+
+  <!-- =====================================================================
+       05 · UNSUPERVISED / CLUSTERING / K-MEANS
+       ===================================================================== -->
+  <section class="page" id="unsupervised" data-caption="No labels? Clustering looks for natural groups by similarity alone." data-tag="05 · Clustering">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">05</span> UNSUPERVISED LEARNING <span class="handbook-ref">Handbook pp. 113–116</span></p>
+      <h2>No labels? <span class="hl">Find the groups.</span></h2>
+      <p class="lede">Unsupervised learning explores <strong>unlabelled</strong> data for hidden structure. Its headline act is <strong>clustering</strong>: put similar things together without anyone telling the machine what the groups should be.</p>
+    </header>
+
+    <div class="callout def">
+      <div class="co-ico"><svg class="icon"><use href="#i-book"/></svg></div>
+      <div>
+        <span class="co-label">Definition · clustering</span>
+        <p><strong>Clustering</strong> (or cluster analysis) is a machine learning technique that groups unlabelled data into clusters based on similarity. Points inside the same cluster are more similar to each other than to points in other clusters. It finds patterns in features such as shape, size, colour or behaviour — with <strong>no supervision and no predefined class labels</strong>.</p>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Same fruits, different features — the groups change with what you measure." data-tag="05 · Fruit stall"></div>
+    <div class="lab fruit-lab" id="lab-fruit">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">MINI LAB</span>
+        <span class="lab-name">The fruit stall</span>
+        <span class="lab-hint">Same data, three ways to group it</span>
+      </div>
+      <div class="lab-body single">
+        <div class="fruit-top">
+          <div class="seg seg-small" id="fruitTabs" role="group" aria-label="Choose how to group the fruit">
+            <button class="seg-btn is-active" type="button" data-fruit="mixed" aria-pressed="true">Mixed pile</button>
+            <button class="seg-btn" type="button" data-fruit="color" aria-pressed="false">By colour</button>
+            <button class="seg-btn" type="button" data-fruit="size" aria-pressed="false">By size</button>
+          </div>
+          <p class="fruit-note" id="fruitNote">No features chosen yet — the fruits are just one mixed pile.</p>
+        </div>
+        <div class="fruit-arena" id="fruitArena" aria-label="Fruit tokens regrouped by colour or by size"></div>
+        <p class="fruit-foot">A cluster is only as meaningful as the features you choose. “Similar” depends on what you measure — colour, size, price, usage, behaviour.</p>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="num">5.1</span> How clustering works</h3>
+    <ol class="steps steps-4">
+      <li class="step"><strong>Prepare the data</strong><span>Pick useful features and scale or transform them so no feature unfairly dominates.</span></li>
+      <li class="step"><strong>Choose a similarity measure</strong><span>Define what “close” means — often Euclidean distance between feature values.</span></li>
+      <li class="step"><strong>Run the clustering algorithm</strong><span>Choose a method that suits the data's size and shape (the next cards show four families).</span></li>
+      <li class="step"><strong>Interpret the results</strong><span>Because there are no labels, a human must decide what each discovered cluster actually represents.</span></li>
+    </ol>
+
+    <div class="cap-point" data-caption="Partitioning, density, distribution and hierarchy: four ways to group unlabelled data." data-tag="05 · Clustering methods"></div>
+    <h3 class="subhead"><span class="num">5.2</span> Four families of clustering methods</h3>
+    <div class="clf-types">
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.5"><circle cx="40" cy="28" r="6"/><circle cx="58" cy="42" r="6"/><circle cx="34" cy="48" r="6"/><circle cx="52" cy="58" r="6"/></g><circle cx="46" cy="43" r="4.5" fill="#fffaf0" stroke="#2f4bff" stroke-width="3"/><g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.5"><circle cx="118" cy="24" r="6"/><circle cx="136" cy="38" r="6"/><circle cx="114" cy="46" r="6"/><circle cx="134" cy="58" r="6"/></g><circle cx="126" cy="41" r="4.5" fill="#fffaf0" stroke="#e85a1f" stroke-width="3"/><g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.5"><circle cx="174" cy="28" r="6"/><circle cx="184" cy="46" r="6"/><circle cx="168" cy="54" r="6"/></g><circle cx="176" cy="43" r="4.5" fill="#fffaf0" stroke="#7b4dff" stroke-width="3"/><path d="M36 12h136" stroke="#1d1a15" stroke-width="1.4" stroke-dasharray="2 5"/></svg>
+        </div>
+        <span class="tag tag-blue">CENTROID-BASED</span>
+        <h4>Partitioning clustering</h4>
+        <p>Divides data into <strong>K non-overlapping groups</strong>. Each group has a centre (centroid), and points are assigned so they are as close as possible to their own centroid.</p>
+        <p class="clf-ex"><strong>Star example:</strong> K-Means. You must specify K beforehand.</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><path d="M22 42c8-26 38-32 58-14 16 14 30 6 38 22 6 14-10 18-26 18-14 0-24 6-40 0-18-8-34-6-30-26z" fill="#d9f4ef" stroke="#1d1a15" stroke-width="2" stroke-dasharray="5 4"/><g fill="#12a594" stroke="#1d1a15" stroke-width="1.5"><circle cx="42" cy="36" r="5"/><circle cx="56" cy="28" r="5"/><circle cx="62" cy="44" r="5"/><circle cx="46" cy="52" r="5"/><circle cx="74" cy="56" r="5"/></g><path d="M98 38c6-8 16-10 24 4 6 12 26 4 34 14 6 8-4 12-18 12-16 0-24-4-34-10-10-6-14-12-6-20z" fill="#e9e1ff" stroke="#1d1a15" stroke-width="2" stroke-dasharray="5 4"/><g fill="#7b4dff" stroke="#1d1a15" stroke-width="1.5"><circle cx="118" cy="52" r="5"/><circle cx="132" cy="58" r="5"/><circle cx="148" cy="52" r="5"/><circle cx="162" cy="62" r="5"/></g><circle cx="102" cy="24" r="4" fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.4"/><circle cx="112" cy="18" r="3.5" fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.4"/></svg>
+        </div>
+        <span class="tag tag-teal">DENSE REGIONS</span>
+        <h4>Density-based clustering</h4>
+        <p>Connects highly dense areas into clusters and separates them from sparse areas. Can discover <strong>arbitrarily shaped</strong> clusters.</p>
+        <p class="clf-ex"><strong>Watch out:</strong> struggles when clusters have very different densities or in high dimensions.</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><ellipse cx="58" cy="40" rx="36" ry="24" fill="#fff1e8" stroke="#e85a1f" stroke-width="2" stroke-dasharray="5 4" transform="rotate(-18 58 40)"/><ellipse cx="140" cy="42" rx="42" ry="18" fill="#e8ecff" stroke="#2f4bff" stroke-width="2" stroke-dasharray="5 4" transform="rotate(14 140 42)"/><g fill="#ff6b2c" stroke="#1d1a15" stroke-width="1.5"><circle cx="38" cy="36" r="5"/><circle cx="56" cy="28" r="5"/><circle cx="66" cy="44" r="5"/><circle cx="50" cy="52" r="5"/><circle cx="80" cy="36" r="5"/></g><g fill="#2f4bff" stroke="#1d1a15" stroke-width="1.5"><circle cx="108" cy="46" r="5"/><circle cx="126" cy="36" r="5"/><circle cx="144" cy="46" r="5"/><circle cx="162" cy="36" r="5"/><circle cx="178" cy="48" r="5"/></g></svg>
+        </div>
+        <span class="tag tag-orange">PROBABILITY MODELS</span>
+        <h4>Distribution model-based</h4>
+        <p>Assumes the data comes from a mixture of probability distributions (often Gaussian) and groups points by how likely they are to belong to each one.</p>
+        <p class="clf-ex"><strong>Star example:</strong> Expectation–Maximisation (EM) with Gaussian Mixture Models (GMM).</p>
+      </article>
+      <article class="card clf-type-card">
+        <div class="clf-type-art" aria-hidden="true">
+          <svg viewBox="0 0 200 74"><g fill="none" stroke="#1d1a15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 16v10h42v10M30 26h-0M114 16v10H72v10M72 36h0"/><path d="M30 16h84M54 48v10h36v10M30 58v10H54M114 58v10H90"/><path d="M72 36v12M30 58h84"/></g><g fill="#f2c14e" stroke="#1d1a15" stroke-width="1.6"><circle cx="30" cy="14" r="4"/><circle cx="72" cy="14" r="4"/><circle cx="114" cy="14" r="4"/><circle cx="30" cy="50" r="4"/><circle cx="54" cy="50" r="4"/><circle cx="72" cy="50" r="4"/><circle cx="90" cy="50" r="4"/><circle cx="114" cy="50" r="4"/></g><path d="M14 66h48M62 66h50" stroke="#d9483b" stroke-width="2" stroke-dasharray="4 4"/></svg>
+        </div>
+        <span class="tag tag-violet">TREE / DENDROGRAM</span>
+        <h4>Hierarchical clustering</h4>
+        <p>Builds a tree-like structure called a <strong>dendrogram</strong> by repeatedly merging or splitting clusters. No need to pre-specify K.</p>
+        <p class="clf-ex"><strong>Star example:</strong> Agglomerative hierarchical clustering — cut the tree at the level you want.</p>
+      </article>
+    </div>
+
+    <h3 class="subhead" id="kmeans"><span class="num">5.3</span> K-Means clustering</h3>
+    <div class="cap-point" data-caption="K-Means alternates two moves: assign each point to its nearest centroid, then move each centroid to the mean." data-tag="05 · K-Means">
+      <p class="body-copy"><strong>K-Means</strong> is the most popular <em>partitioning</em> clustering algorithm. You choose <strong>K</strong>, the number of clusters. The algorithm keeps a centre point — a <strong>centroid</strong> — for each cluster, then alternates two moves until nothing changes:</p>
+    </div>
+
+    <div class="km-loop">
+      <div class="km-loop-step"><span class="km-loop-num">0</span><strong>Pick K &amp; seed K centroids</strong><small>Initial centres can be random points or chosen positions.</small></div>
+      <span class="km-loop-arrow" aria-hidden="true">→</span>
+      <div class="km-loop-step"><span class="km-loop-num">1</span><strong>Assign each point</strong><small>Send it to whichever centroid is nearest.</small></div>
+      <span class="km-loop-arrow" aria-hidden="true">→</span>
+      <div class="km-loop-step"><span class="km-loop-num">2</span><strong>Move each centroid</strong><small>To the mean of the points now in its cluster.</small></div>
+      <span class="km-loop-arrow" aria-hidden="true">→</span>
+      <div class="km-loop-step"><span class="km-loop-num">↺</span><strong>Repeat until stable</strong><small>Stop when assignments stop changing — converged!</small></div>
+    </div>
+
+    <div class="cap-point" data-caption="Press the steps and watch unlabelled points organise themselves into K clusters." data-tag="05 · K-Means sorter"></div>
+    <div class="lab" id="lab-kmeans">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 05</span>
+        <span class="lab-name">K-Means sorter</span>
+        <span class="lab-hint">36 shoppers · no labels · you choose K</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-panel">
+          <div class="plot-box">
+            <span class="plot-tag">Visits per month × Average spend index · unlabelled shoppers</span>
+            <canvas id="kmCanvas" role="img" aria-label="K-Means clustering plot of 36 unlabelled shoppers with coloured cluster assignments and centroid markers"></canvas>
+          </div>
+          <p class="plot-help">Grey dots have no cluster yet. Coloured crosses are centroids; coloured dots are shoppers assigned to that centroid's cluster.</p>
+          <div class="inline-row legend-inline">
+            <span><i class="shape-dot grey"></i> Unassigned</span>
+            <span><i class="shape-cross"></i> Centroid</span>
+            <span class="km-hint-text">Try K = 2, 3, 4 and 5 to see how granularity changes.</span>
+          </div>
+        </div>
+        <aside class="lab-panel lab-side">
+          <div class="control">
+            <div class="control-head"><span class="control-label">Number of clusters (K)</span></div>
+            <div class="seg seg-small" id="kmK" role="group" aria-label="Choose K, the number of clusters">
+              <button class="seg-btn" type="button" data-km-k="2" aria-pressed="false">2</button>
+              <button class="seg-btn is-active" type="button" data-km-k="3" aria-pressed="true">3</button>
+              <button class="seg-btn" type="button" data-km-k="4" aria-pressed="false">4</button>
+              <button class="seg-btn" type="button" data-km-k="5" aria-pressed="false">5</button>
+            </div>
+          </div>
+          <div class="km-state">
+            <span class="stat-label">CURRENT MOVE</span>
+            <p id="kmState" aria-live="polite">Step 1 · Press <strong>Assign points</strong>. Every shopper joins the nearest coloured centroid.</p>
+          </div>
+          <div class="stats two-col">
+            <div class="stat"><span>Round</span><b id="kmRound">0</b></div>
+            <div class="stat"><span>Inertia (SSE)</span><b id="kmInertia">—</b></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="kmStep" type="button">Assign points</button>
+            <button class="btn btn-ghost btn-sm" id="kmAuto" type="button">Auto-run</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost btn-sm" id="kmSeed" type="button"><svg class="icon"><use href="#i-shuffle"/></svg> New seed</button>
+            <button class="btn btn-ghost btn-sm" id="kmReset" type="button"><svg class="icon"><use href="#i-reset"/></svg> Reset</button>
+          </div>
+          <div class="km-counts" id="kmCounts" aria-live="polite"></div>
+          <div class="km-converged" id="kmConverged" hidden><span>✓</span> Converged — no point changes cluster anymore.</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4 class="mini-head">The centroid update, in one line</h4>
+        <div class="formula formula-mini">μ<sub>k</sub> = <span class="frac"><span>1</span><span>|C<sub>k</sub>|</span></span> Σ x<sub>i</sub> &nbsp;&nbsp;(for every x<sub>i</sub> in cluster C<sub>k</sub>)</div>
+        <p>Each new centroid is simply the <strong>average position</strong> of all points assigned to its cluster — the “means” in K-Means. The handbook calls this calculating the variance and placing a new centroid; in practice, move it to the <em>mean</em> of its cluster.</p>
+        <div class="callout tip compact">
+          <div class="co-ico"><svg class="icon"><use href="#i-spark"/></svg></div>
+          <div><span class="co-label">What the lab shows</span><p><strong>K controls granularity.</strong> With K = 2, two natural shopper groups get merged; with K = 4 or 5, one group gets split. <strong>Initial centroids matter:</strong> press “New seed” after resetting and the final groups can differ. K-Means finds a <em>local</em> optimum, not always the best possible one.</p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-head">Strengths and limits</h4>
+        <div class="pros-cons stacked">
+          <div class="pros"><strong>Advantages</strong><ul><li>Easy to implement and understand</li><li>Handles large datasets with modest computing resources</li><li>Works well with many features and data points</li><li>Results are easy to interpret and act on</li></ul></div>
+          <div class="cons"><strong>Limitations</strong><ul><li>Results vary with initial centroid placement</li><li>Assumes clusters are roughly spherical</li><li>You must know K beforehand</li><li>Outliers pull centroids and distort clusters</li><li>May converge to a suboptimal solution</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Changing K or the starting centroids can change the clusters — that's a feature and a limitation." data-tag="05 · K-Means check"></div>
+    <div class="split-strip">
+      <div>
+        <h3 class="mini-head">Where clustering is used</h3>
+        <p class="small-muted">Whenever you have data but no ready-made labels:</p>
+      </div>
+      <div class="app-grid">
+        <span class="app-chip"><b>01</b> Market segmentation <i>Group customers by behaviour for tailored offers</i></span>
+        <span class="app-chip"><b>02</b> Customer segmentation <i>Personalised marketing campaigns</i></span>
+        <span class="app-chip"><b>03</b> Image segmentation <i>Partition a picture into colour regions</i></span>
+        <span class="app-chip"><b>04</b> Document clustering <i>Group similar articles or files</i></span>
+        <span class="app-chip"><b>05</b> Anomaly detection <i>Spot outliers that sit far from every cluster</i></span>
+        <span class="app-chip"><b>06</b> Recommendation engines <i>“People like you also liked…”</i></span>
+      </div>
+    </div>
+
+    <details class="work code-work">
+      <summary><span class="work-badge">ADVANCED LEARNERS</span> Python: K-Means on synthetic shopper data <span class="work-toggle" aria-hidden="true">+</span></summary>
+      <div class="work-body">
+        <p class="small-muted">Adapted from the handbook's K-Means activity (p. 116). <code>make_blobs</code> creates four toy clusters; <code>KMeans(n_clusters=4)</code> recovers them. The final lines show how to read the cluster centres.</p>
+        <pre class="code-block"><code><span class="c-k">import</span> numpy <span class="c-k">as</span> np
+<span class="c-k">import</span> matplotlib.pyplot <span class="c-k">as</span> plt
+<span class="c-k">from</span> sklearn.datasets <span class="c-k">import</span> make_blobs
+<span class="c-k">from</span> sklearn.cluster <span class="c-k">import</span> KMeans
+
+X, _ = make_blobs(n_samples=<span class="c-n">300</span>, centers=<span class="c-n">4</span>, cluster_std=<span class="c-n">0.60</span>, random_state=<span class="c-n">0</span>)
+kmeans = KMeans(n_clusters=<span class="c-n">4</span>)
+kmeans.fit(X)
+labels = kmeans.predict(X)          <span class="c-c"># cluster id for each point</span>
+centers = kmeans.cluster_centers_   <span class="c-c"># shape (4, 2)</span>
+
+plt.scatter(X[:, <span class="c-n">0</span>], X[:, <span class="c-n">1</span>], c=labels, s=<span class="c-n">50</span>)
+plt.scatter(centers[:, <span class="c-n">0</span>], centers[:, <span class="c-n">1</span>], c=<span class="c-s">'black'</span>, marker=<span class="c-s">'X'</span>, s=<span class="c-n">200</span>)
+plt.title(<span class="c-s">'K-Means Clustering (K = 4)'</span>)
+plt.show()</code></pre>
+        <div class="callout tip compact">
+          <div class="co-ico"><svg class="icon"><use href="#i-info"/></svg></div>
+          <div><span class="co-label">Beyond the handbook · choosing K</span><p>If you don't know K, the <strong>elbow method</strong> plots inertia (the within-cluster squared distances) for K = 1, 2, 3, … and looks for the point where adding another cluster stops reducing inertia much. Always combine it with what the clusters mean in your problem.</p></div>
+        </div>
+      </div>
+    </details>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>05 · CLUSTERING &amp; K-MEANS</span></div>
+  </section>
+
+  <!-- =====================================================================
+       06 · REINFORCEMENT LEARNING
+       ===================================================================== -->
+  <section class="page" id="reinforcement" data-caption="Reinforcement learning has no answer key — only actions, rewards and penalties." data-tag="06 · Reinforcement">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">06</span> REINFORCEMENT LEARNING <span class="handbook-ref">Handbook p. 100</span></p>
+      <h2>Learn by trying. <span class="hl">Keep what pays off.</span></h2>
+      <p class="lede">No answer key. No fixed dataset. An <strong>agent</strong> acts in an <strong>environment</strong>, collects rewards or penalties, and gradually learns a <strong>policy</strong> that maximises its total reward over time.</p>
+    </header>
+
+    <div class="rl-intro">
+      <div class="rl-loop-wrap">
+        <svg viewBox="0 0 460 330" role="img" aria-labelledby="rlLoopTitle" class="rl-loop-svg">
+          <title id="rlLoopTitle">Reinforcement learning loop: the agent takes an action in the environment and receives a new state and reward</title>
+          <rect x="8" y="8" width="444" height="314" rx="22" fill="#fbf7ee" stroke="#c9bfab" stroke-width="1.5"/>
+          <!-- dashed orbit -->
+          <ellipse cx="230" cy="164" rx="150" ry="100" fill="none" stroke="#1d1a15" stroke-width="1.6" stroke-dasharray="3 8" opacity=".35"/>
+          <!-- Agent -->
+          <g>
+            <rect x="46" y="130" width="126" height="68" rx="18" fill="#7b4dff" stroke="#1d1a15" stroke-width="3"/>
+            <circle cx="88" cy="160" r="6" fill="#fffaf0"/><circle cx="128" cy="160" r="6" fill="#fffaf0"/>
+            <path d="M96 178c9 6 20 6 29 0" fill="none" stroke="#fffaf0" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="109" y="218" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="13" font-weight="700" fill="#1d1a15" letter-spacing="1.4">AGENT</text>
+          </g>
+          <!-- Environment -->
+          <g>
+            <rect x="288" y="126" width="130" height="76" rx="18" fill="#e9e1ff" stroke="#1d1a15" stroke-width="3"/>
+            <path d="M306 176l16-20 12 13 10-16 14 23z" fill="#a58bff" stroke="#1d1a15" stroke-width="2"/>
+            <circle cx="386" cy="152" r="9" fill="#f2c14e" stroke="#1d1a15" stroke-width="2"/>
+            <text x="353" y="220" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="13" font-weight="700" fill="#1d1a15" letter-spacing="1.4">ENVIRONMENT</text>
+          </g>
+          <!-- action arrow -->
+          <path d="M176 144 C 206 110, 252 110, 284 140" fill="none" stroke="#2f4bff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M272 138l14 6-8 13" fill="none" stroke="#2f4bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="180" y="72" width="102" height="30" rx="15" fill="#e5e8ff" stroke="#2f4bff" stroke-width="2"/>
+          <text x="231" y="92" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="12.5" font-weight="700" fill="#2440d8" letter-spacing="1">ACTION →</text>
+          <!-- state + reward arrow -->
+          <path d="M284 190 C 254 224, 206 224, 176 194" fill="none" stroke="#e85a1f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M186 208l-15-9 12-11" fill="none" stroke="#e85a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="178" y="226" width="106" height="44" rx="14" fill="#ffe4d5" stroke="#e85a1f" stroke-width="2"/>
+          <text x="231" y="244" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11.5" font-weight="700" fill="#a53b0c" letter-spacing=".8">REWARD + NEW</text>
+          <text x="231" y="259" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11.5" font-weight="700" fill="#a53b0c" letter-spacing=".8">STATE</text>
+          <!-- centre label -->
+          <text x="230" y="158" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="17" font-weight="700" fill="#1d1a15">trial &amp;</text>
+          <text x="230" y="178" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="17" font-weight="700" fill="#1d1a15">error</text>
+          <text x="230" y="306" text-anchor="middle" font-family="Bahnschrift, 'Arial Narrow', sans-serif" font-size="11" font-weight="700" fill="#6d6252" letter-spacing="1.6">REPEAT, IMPROVE THE POLICY, REPEAT</text>
+        </svg>
+      </div>
+      <div>
+        <div class="cap-point" data-caption="State, action, reward, policy: the agent tries, sees what happens, and updates its strategy." data-tag="06 · The RL loop"></div>
+        <h3 class="mini-head">The words you need</h3>
+        <dl class="term-list">
+          <div><dt>Agent</dt><dd>The learner and decision-maker (a robot, a game player, a delivery bot).</dd></div>
+          <div><dt>Environment</dt><dd>Everything the agent interacts with — the maze, the road, the game world.</dd></div>
+          <div><dt>State</dt><dd>A snapshot of the situation: where the agent is, what is around it.</dd></div>
+          <div><dt>Action</dt><dd>What the agent chooses to do next: move up, brake, place a tile…</dd></div>
+          <div><dt>Reward / penalty</dt><dd>Numeric feedback after an action. Rewards encourage; penalties discourage.</dd></div>
+          <div><dt>Policy</dt><dd>The agent's strategy: which action to take in each state.</dd></div>
+          <div><dt>Return</dt><dd>The cumulative reward collected over time — what the agent ultimately maximises.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Train Chai-bot for 300 runs, then watch it follow the learned policy to the goal." data-tag="06 · Reward runner"></div>
+    <div class="lab" id="lab-rl">
+      <div class="lab-top">
+        <span class="lab-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="lab-id">LAB 06</span>
+        <span class="lab-name">Reward runner</span>
+        <span class="lab-hint">Help Chai-bot learn the way to the goal</span>
+      </div>
+      <div class="lab-body">
+        <div class="lab-panel">
+          <div class="plot-box plot-dark">
+            <span class="plot-tag">5 × 4 grid world · Chai-bot starts bottom-left</span>
+            <canvas id="rlCanvas" role="img" aria-label="Grid world showing Chai-bot, a goal worth plus ten, two penalty traps worth minus six, and learned policy arrows"></canvas>
+          </div>
+          <ul class="rl-legend">
+            <li><span class="rl-key key-bot"></span> Chai-bot (agent)</li>
+            <li><span class="rl-key key-goal">+10</span> Delivery goal</li>
+            <li><span class="rl-key key-trap">−6</span> Spill trap (penalty)</li>
+            <li><span class="rl-key key-arrow">→</span> Learned policy arrow</li>
+          </ul>
+          <p class="plot-help">Each arrow shows the action with the highest learned Q-value in that cell. Train first, then press “Run learned bot”.</p>
+        </div>
+        <aside class="lab-panel lab-side">
+          <div class="btn-col">
+            <button class="btn btn-primary" id="rlTrain" type="button"><svg class="icon"><use href="#i-spark"/></svg> Train 300 runs</button>
+            <button class="btn btn-dark-outline" id="rlRun" type="button"><svg class="icon"><use href="#i-play"/></svg> Run learned bot</button>
+            <button class="btn btn-ghost btn-sm" id="rlExplore" type="button"><svg class="icon"><use href="#i-shuffle"/></svg> Explore 1 step</button>
+            <button class="btn btn-ghost btn-sm" id="rlReset" type="button"><svg class="icon"><use href="#i-reset"/></svg> Reset brain</button>
+          </div>
+          <div class="stats two-col">
+            <div class="stat"><span>Episodes trained</span><b id="rlEpisodes">0</b></div>
+            <div class="stat"><span>Last run reward</span><b id="rlReward">—</b></div>
+          </div>
+          <div class="km-state">
+            <span class="stat-label">STATUS</span>
+            <p id="rlStatus" aria-live="polite">Chai-bot knows nothing yet — its Q-table is all zeros. Press <strong>Train 300 runs</strong>.</p>
+          </div>
+          <div class="inline-row checks-col">
+            <label class="switch"><input type="checkbox" id="rlArrows" checked><span class="switch-ui"></span><span>Show policy arrows</span></label>
+            <label class="switch"><input type="checkbox" id="rlQvals"><span class="switch-ui"></span><span>Show best Q-value per cell</span></label>
+          </div>
+          <div class="side-note"><strong>Q-learning settings:</strong> learning rate α = 0.5 · discount γ = 0.92 · exploration ε falls from 0.90 to 0.05. Rewards: goal <strong>+10</strong>, trap <strong>−6</strong>, each step <strong>−0.10</strong>.</div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="three-col-text">
+      <div>
+        <h4 class="mini-head">Explore vs. exploit</h4>
+        <p>If the agent only repeats what it already knows (<strong>exploitation</strong>), it may never find a better route. If it keeps trying random moves forever (<strong>exploration</strong>), it never uses what it has learned. Q-learning balances both: explore a lot at first, then gradually trust the best-known action.</p>
+      </div>
+      <div>
+        <h4 class="mini-head">What the Q-table stores</h4>
+        <p>For every <strong>state–action pair</strong>, Q-learning keeps a number estimating the total future reward from taking that action here. After each try it updates the estimate using the reward received plus the best value available from the next state. Arrows in the lab show the highest-Q action per cell.</p>
+      </div>
+      <div>
+        <h4 class="mini-head">Reward design matters</h4>
+        <p>The agent optimises exactly what you reward. Give points for hovering near the goal and it may hover forever. Give a huge penalty for one step and it may never move. This is why <strong>penalties and rewards must be designed carefully</strong> — they literally define what the agent learns to do.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h4 class="mini-head">Algorithms &amp; where RL is used</h4>
+        <div class="pill-cloud"><span>Q-learning</span><span>Deep Q-Networks (DQN)</span><span>Policy gradients</span><span>Actor-critic methods</span></div>
+        <p class="small-muted">Because RL shines at <strong>sequences of decisions</strong>, it is used for game-playing agents, robot control, self-driving simulations, resource scheduling and personalised recommendations that unfold over time.</p>
+      </div>
+      <div>
+        <h4 class="mini-head">Supervised vs. reinforcement</h4>
+        <div class="table-wrap mini-table-wrap">
+          <table class="mini-table">
+            <thead><tr><th scope="col">Question</th><th scope="col">Supervised</th><th scope="col">Reinforcement</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Feedback</strong></td><td>Correct answer for each example</td><td>Reward or penalty after actions</td></tr>
+              <tr><td><strong>Data</strong></td><td>Fixed labelled dataset</td><td>Generated by interacting with the environment</td></tr>
+              <tr><td><strong>Output</strong></td><td>A prediction for one example</td><td>A policy for a sequence of decisions</td></tr>
+              <tr><td><strong>Delayed?</strong></td><td>Immediate feedback during training</td><td>Reward may come many steps later</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Rewards shape behaviour. Design them badly, and the agent learns the wrong habit." data-tag="06 · Why it works"></div>
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>06 · REINFORCEMENT LEARNING</span></div>
+  </section>
+
+  <!-- =====================================================================
+       07 · RECAP & QUIZ
+       ===================================================================== -->
+  <section class="page" id="recap" data-caption="Let's lock it in: one cheat sheet, six traps and a quick self-check." data-tag="07 · Revision studio">
+    <header class="section-head">
+      <p class="kicker"><span class="kn">07</span> REVISION STUDIO <span class="handbook-ref">Whole chapter · pp. 99–116</span></p>
+      <h2>Your one-page <span class="hl">exam kit.</span></h2>
+      <p class="lede">Tables, formulas, traps and a self-check. Everything from Unit 6, squeezed onto the last page — the night before the test, start here.</p>
+    </header>
+
+    <div class="cap-point" data-caption="Regression: numbers. Classification: categories. Clustering: no labels. KNN: neighbours. K-Means: centroids." data-tag="07 · Cheat sheet"></div>
+    <h3 class="block-title">The 60-second cheat sheet</h3>
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h4>Which learning type?</h4>
+        <div class="table-wrap mini-table-wrap">
+          <table class="mini-table cheat-table">
+            <thead><tr><th>Type</th><th>Data</th><th>Goal</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Supervised</strong></td><td>Labelled</td><td>Predict a number or class</td></tr>
+              <tr><td><strong>Unsupervised</strong></td><td>Unlabelled</td><td>Find groups / structure</td></tr>
+              <tr><td><strong>Reinforcement</strong></td><td>Experience</td><td>Learn a policy via rewards</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cheat-card">
+        <h4>Which prediction task?</h4>
+        <div class="table-wrap mini-table-wrap">
+          <table class="mini-table cheat-table">
+            <thead><tr><th>Task</th><th>Output</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Regression</strong></td><td>Continuous number</td><td>Marks from study hours</td></tr>
+              <tr><td><strong>Classification</strong></td><td>Discrete class label</td><td>Spam / not spam</td></tr>
+              <tr><td><strong>Clustering</strong></td><td>Groups (no labels)</td><td>Shopper segments</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subhead"><span class="num">7.1</span> The formula wall</h3>
+    <div class="formula-wall">
+      <div class="fw-item">
+        <span class="fw-label">REGRESSION LINE</span>
+        <div class="fw-eq">y = a + bx + e</div>
+        <p>a = intercept · b = slope · e = residual (actual y − predicted ŷ).</p>
+      </div>
+      <div class="fw-item">
+        <span class="fw-label">LEAST SQUARES</span>
+        <div class="fw-eq">minimise Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</div>
+        <p>The best-fit line makes the sum of squared residuals as small as possible and passes through (x̄, ȳ).</p>
+      </div>
+      <div class="fw-item">
+        <span class="fw-label">PEARSON'S r</span>
+        <div class="fw-eq fw-small">r = <span class="frac"><span>nΣxy − ΣxΣy</span><span>√([nΣx² − (Σx)²][nΣy² − (Σy)²])</span></span></div>
+        <p>−1 ≤ r ≤ +1. Sign = direction, size = strength, linear relationships only.</p>
+      </div>
+      <div class="fw-item">
+        <span class="fw-label">KNN · EUCLIDEAN DISTANCE</span>
+        <div class="fw-eq">d = √((x₂ − x₁)² + (y₂ − y₁)²)</div>
+        <p>Pick the K nearest labelled points, count votes, choose the majority class.</p>
+      </div>
+      <div class="fw-item">
+        <span class="fw-label">K-MEANS · CENTROID UPDATE</span>
+        <div class="fw-eq">μ<sub>k</sub> = (1 / |C<sub>k</sub>|) Σ x<sub>i</sub></div>
+        <p>Move each centroid to the mean of the points currently assigned to it; repeat until stable.</p>
+      </div>
+      <div class="fw-item">
+        <span class="fw-label">REINFORCEMENT LEARNING</span>
+        <div class="fw-eq">Q(s, a) ← Q(s, a) + α [ r + γ · max Q(s′, a′) − Q(s, a) ]</div>
+        <p>The Q-learning update: learn the value of an action from the reward received plus the best future value.</p>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="versus-head">
+        <span class="tag tag-blue">MOST CONFUSED PAIR</span>
+        <h4>KNN vs. K-Means</h4>
+      </div>
+      <div class="versus-grid">
+        <div class="vs-side vs-blue">
+          <h5>KNN</h5>
+          <ul>
+            <li><strong>K</strong> = number of <em>neighbours</em></li>
+            <li><strong>Supervised</strong> — needs labelled training data</li>
+            <li>Classifies a new point by a vote of its K closest labelled points</li>
+            <li>No training phase; stores the data</li>
+            <li>Used for classification and regression</li>
+          </ul>
+        </div>
+        <div class="vs-badge" aria-hidden="true">VS</div>
+        <div class="vs-side vs-orange">
+          <h5>K-Means</h5>
+          <ul>
+            <li><strong>K</strong> = number of <em>clusters</em></li>
+            <li><strong>Unsupervised</strong> — no labels</li>
+            <li>Groups all points around K centroids by nearest mean</li>
+            <li>Iterates assign ↔ move centroid until convergence</li>
+            <li>Used for clustering only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap-point" data-caption="Slow down on these six — they are where marks quietly walk away." data-tag="07 · Exam traps"></div>
+    <h3 class="subhead"><span class="num">7.2</span> Six traps examiners love</h3>
+    <div class="traps-grid">
+      <div class="trap-card"><span class="trap-num">01</span><p><strong>Correlation ≠ causation.</strong> Two variables moving together does not prove one causes the other.</p></div>
+      <div class="trap-card"><span class="trap-num">02</span><p><strong>r = 0 is not “no relationship”.</strong> It means no <em>linear</em> relationship; a curve can still exist. Outliers can also hide a real correlation.</p></div>
+      <div class="trap-card"><span class="trap-num">03</span><p><strong>KNN is supervised; K-Means is unsupervised.</strong> One uses labels and votes; the other finds centroids without labels.</p></div>
+      <div class="trap-card"><span class="trap-num">04</span><p><strong>Scale before distances.</strong> KNN and K-Means rely on distance, so unscaled features with big numbers can dominate the results.</p></div>
+      <div class="trap-card"><span class="trap-num">05</span><p><strong>Overfitting = memorising, not learning.</strong> Great training score + poor unseen-data score = overfitting. Small K in KNN and too many clusters can also overfit.</p></div>
+      <div class="trap-card"><span class="trap-num">06</span><p><strong>K-Means is not guaranteed the best answer.</strong> Different initial centroids can give different clusters, it assumes roughly spherical clusters, and outliers pull centroids.</p></div>
+    </div>
+
+    <h3 class="subhead" id="quiz"><span class="num">7.3</span> Self-check quiz</h3>
+    <div class="cap-point" data-caption="Eight questions. No pressure, no timer. Every answer comes with an explanation." data-tag="07 · Self-check"></div>
+    <div class="quiz-shell" id="quizRoot">
+      <div class="quiz-top">
+        <div>
+          <span class="eyebrow">UNIT 6 · SELF-CHECK</span>
+          <h3 id="quizCounter">Question 1 of 8</h3>
+        </div>
+        <div class="quiz-score-pill" id="quizScore">Score 0 / 8</div>
+      </div>
+      <div class="quiz-progress" aria-hidden="true"><span id="quizBarFill" style="width:12.5%"></span></div>
+      <div id="quizBody"></div>
+    </div>
+
+    <details class="work glossary">
+      <summary><span class="work-badge">GLOSSARY</span> 14 terms to revise in two minutes <span class="work-toggle" aria-hidden="true">+</span></summary>
+      <div class="work-body">
+        <dl class="glossary-grid">
+          <div><dt>Machine learning</dt><dd>Part of AI that learns patterns from data to make decisions without explicit programming.</dd></div>
+          <div><dt>Model</dt><dd>The learned representation of patterns, used to make predictions on new data.</dd></div>
+          <div><dt>Feature</dt><dd>An input attribute or clue used to describe an example.</dd></div>
+          <div><dt>Label</dt><dd>The correct output or class attached to a training example.</dd></div>
+          <div><dt>Generalisation</dt><dd>Performing well on new, unseen data — not just the training set.</dd></div>
+          <div><dt>Overfitting</dt><dd>Memorising training data (including noise) so performance on new data drops.</dd></div>
+          <div><dt>Correlation</dt><dd>Strength and direction of a linear relationship between two quantitative variables.</dd></div>
+          <div><dt>Regression</dt><dd>Supervised learning that predicts a continuous numeric value.</dd></div>
+          <div><dt>Classification</dt><dd>Supervised learning that assigns one of predefined discrete class labels.</dd></div>
+          <div><dt>Clustering</dt><dd>Unsupervised grouping of similar, unlabelled examples.</dd></div>
+          <div><dt>Centroid</dt><dd>The centre (mean position) of a cluster in K-Means.</dd></div>
+          <div><dt>KNN</dt><dd>K-Nearest Neighbours: classify by the majority vote of the K closest labelled points.</dd></div>
+          <div><dt>K-Means</dt><dd>Partitioning clustering that iterates nearest-centroid assignment and mean updates.</dd></div>
+          <div><dt>Reinforcement learning</dt><dd>Learning a policy by interacting with an environment and maximising cumulative reward.</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <div class="cap-point" data-caption="That's Unit 6, played and understood. Go back to any lab whenever a concept feels fuzzy." data-tag="07 · You made it"></div>
+    <div class="end-banner">
+      <div class="end-stamp" aria-hidden="true">
+        <span class="end-stamp-top">CBSE CLASS 11 · AI 843</span>
+        <strong>UNIT 6<br>CHECKED</strong>
+        <span class="end-stamp-bottom">ML LAB · XI</span>
+      </div>
+      <div>
+        <h3>You played the whole chapter.</h3>
+        <p>Definitions, two supervised tasks, six algorithms, four clustering families, Q-learning and eighteen quick checks — done. Revisit any lab from the chapter map whenever you need a refresher, and try the quiz again tomorrow to see what stuck.</p>
+        <div class="end-actions">
+          <a class="btn btn-primary btn-sm" href="#top"><svg class="icon"><use href="#i-arrow"/></svg> Back to the top</a>
+          <button class="btn btn-ghost btn-sm" id="btnOpenTocFooter" type="button">Open chapter map</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot"><span>ML LAB XI · UNIT 6</span><span>07 · REVISION STUDIO</span></div>
+  </section>
+
+</div><!-- /.book -->
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">ML</span>
+      <div>
+        <strong>ML Lab XI</strong>
+        <p>An interactive study companion for <strong>CBSE Class 11 Artificial Intelligence (843), Unit 6: Machine Learning Algorithms</strong>.</p>
+      </div>
+    </div>
+    <p class="footer-note">Content follows the Class 11 AI Student Handbook, Unit 6, pp. 99–116; datasets and examples are illustrative. This is an independent revision tool, not an official CBSE publication. Works fully offline once loaded — no logins, no tracking, no data leaves your device.</p>
+  </div>
+</footer>
+
+<!-- ============ CAPTION DOCK ============ -->
+<div class="caption-dock" id="captionDock" role="region" aria-label="Narrator caption">
+  <span class="cap-cc" aria-hidden="true">CC</span>
+  <div class="cap-copy" aria-live="polite" aria-atomic="true">
+    <span class="cap-tag" id="capTag">START HERE</span>
+    <p class="cap-text" id="capText">A machine learns patterns from data — so let's not just read about it. Let's play with it.</p>
+  </div>
+  <div class="cap-controls">
+    <button class="cap-btn" id="capPrev" type="button" aria-label="Previous caption"><svg class="icon"><use href="#i-prev"/></svg></button>
+    <button class="cap-btn cap-play" id="capPlay" type="button" aria-label="Read this caption aloud"><svg class="icon"><use href="#i-volume"/></svg></button>
+    <button class="cap-btn" id="capNext" type="button" aria-label="Next caption"><svg class="icon"><use href="#i-next"/></svg></button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">This interactive lab needs JavaScript for its simulations and quiz. Please enable JavaScript and reload the page.</div>
+</noscript>
+</body>
+</html>
