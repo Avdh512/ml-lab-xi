@@ -24,6 +24,13 @@ Six labs, 18 quick checks, one exam-ready chapter. Built from the Class 11 AI St
 
 <img src="assets/hero.webp" width="900" alt="ML Lab XI — Machine learning, made playable">
 
+<br>
+
+<img src="assets/demo.gif" width="720" alt="ML Lab XI demo — line fitter, KNN and Reward Runner in motion">
+
+<br>
+<sub><b>In motion:</b> snap the line, change K, then train a bot — captured from the live page.</sub>
+
 <br><br>
 
 <a href="https://avdh512.github.io/ml-lab-xi/"><b>Live</b></a> &nbsp;·&nbsp;
@@ -197,6 +204,6 @@ MIT — see [LICENSE](LICENSE).
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F3D2E,100:F5C84B&height=90&section=footer" width="100%" alt="footer">
 
-<sub>If this made machine learning click, star the repo — it helps another student find it.</sub>
+<sub>“Every model is a hypothesis. Play until it proves itself.”</sub>
 
 </div>
